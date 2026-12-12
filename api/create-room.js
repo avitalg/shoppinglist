@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     }
 
     if (!roomId) {
-      return res.status(503).json({ error: "Could not allocate room code" });
+      return res.status(503).json({ error: "Could not allocate space code" });
     }
 
     return res.status(201).json({ roomId, name });

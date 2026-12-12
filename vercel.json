@@ -65,7 +65,7 @@
       "destination": "https://api.vercel.com/bot-protection/v1/proxy/:path*"
     },
     {
-      "source": "/((?!api/|sitemap\\.xml|robots\\.txt|llms\\.txt|ai-catalog\\.json|\\.well-known/|favicon\\.svg|og-image\\.png|googlea.*\\.html|assets/|about|blog|faq|privacy|he$|he/).*)",
+      "source": "/((?!api/|js/|@vite/|@react-refresh|@id/|node_modules/|sitemap\\.xml|robots\\.txt|llms\\.txt|ai-catalog\\.json|\\.well-known/|favicon\\.svg|og-image\\.png|googlea.*\\.html|assets/|about|blog|faq|privacy|he$|he/).*)",
       "destination": "/index.html"
     }
   ]

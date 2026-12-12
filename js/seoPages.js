@@ -85,7 +85,7 @@ export const HOME_SEO = {
   path: "/",
   title: "GroceryPair – Free Shared Shopping List App",
   description:
-    "Free shared shopping list app for families. Create a room, share a code, and shop together in real time — everyone sees every change instantly. רשימת קניות משותפת בזמן אמת למשפחות.",
+    "Free shared shopping list app for families. Create a shopping space, share a code, and shop together in real time — everyone sees every change instantly. רשימת קניות משותפת בזמן אמת למשפחות.",
   ogTitle: "GroceryPair – Free Shared Shopping List App",
   ogDescription:
     "Create a shared grocery list, invite your family with a code, and shop together in real time. Free, instant, no sign-up.",
@@ -93,7 +93,7 @@ export const HOME_SEO = {
     path: "/he",
     title: "רשימת קניות משותפת בחינם | GroceryPair",
     description:
-      "רשימת קניות משותפת בחינם למשפחה. יוצרים חדר, שולחים קוד, וכולם רואים כל שינוי בזמן אמת — בלי הרשמה.",
+      "רשימת קניות משותפת בחינם למשפחה. יוצרים חלל קניות, שולחים קוד, וכולם רואים כל שינוי בזמן אמת — בלי הרשמה.",
     h1: "רשימת קניות משותפת בחינם שהמשפחה באמת משתפת.",
   },
 };
@@ -102,7 +102,7 @@ export const FAQ_ITEMS = {
   en: [
     {
       q: "What is GroceryPair?",
-      a: "A free web app for a shared grocery list. Everyone in your room sees adds, checks, and deletes in real time.",
+      a: "A free web app for a shared grocery list. Everyone in your shopping space sees adds, checks, and deletes in real time.",
     },
     {
       q: "Is it free?",
@@ -110,19 +110,19 @@ export const FAQ_ITEMS = {
     },
     {
       q: "Do I need to create an account?",
-      a: "No. You create or join a room with a short code. Nothing to register.",
+      a: "No. You create or join a shopping space with a short code. Nothing to register.",
     },
     {
       q: "How do I invite my family?",
-      a: "Open the room and tap “Send room via WhatsApp”, or tell them the room code and the site: grocerypair.com.",
+      a: "Open the space and tap “Send space via WhatsApp”, or tell them the space code and the site: grocerypair.com.",
     },
     {
-      q: "What if I forget the room code?",
-      a: "The code is shown at the top of your lists. After you leave, the app can offer to rejoin the last room on this device.",
+      q: "What if I forget the space code?",
+      a: "The code is shown at the top of your lists. After you leave, the app can offer to rejoin the last space on this device.",
     },
     {
       q: "Who can see my lists?",
-      a: "Anyone with your room code. Treat it like a house key — only share it with people who should shop with you.",
+      a: "Anyone with your space code. Treat it like a house key — only share it with people who should shop with you.",
     },
     {
       q: "Does it work on iPhone and Android?",
@@ -134,7 +134,7 @@ export const FAQ_ITEMS = {
     },
     {
       q: "How does voice input work?",
-      a: "On the list screen, tap the microphone and say items (you can switch between Hebrew and English). They are added for everyone in the room.",
+      a: "On the list screen, tap the microphone and say items (you can switch between Hebrew and English). They are added for everyone in the space.",
     },
     {
       q: "How do I delete a list?",
@@ -146,13 +146,13 @@ export const FAQ_ITEMS = {
     },
     {
       q: "How do I get started?",
-      a: "Go to the home page, name your family space, and share the room code. That’s it.",
+      a: "Go to the home page, name your shopping space, and share the space code. That’s it.",
     },
   ],
   he: [
     {
       q: "מה זה GroceryPair\u200f?",
-      a: "אפליקציית ווב חינמית לרשימת קניות משותפת. כולם בחדר רואים הוספות, סימונים ומחיקות בזמן אמת.",
+      a: "אפליקציית ווב חינמית לרשימת קניות משותפת. כולם בחלל הקניות רואים הוספות, סימונים ומחיקות בזמן אמת.",
     },
     {
       q: "זה בחינם?",
@@ -160,19 +160,19 @@ export const FAQ_ITEMS = {
     },
     {
       q: "צריך לפתוח חשבון?",
-      a: "לא. יוצרים או מצטרפים לחדר עם קוד קצר. אין הרשמה.",
+      a: "לא. יוצרים או מצטרפים לחלל קניות עם קוד קצר. אין הרשמה.",
     },
     {
       q: "איך מזמינים את המשפחה?",
-      a: "בחדר לוחצים על «שלח חדר בוואטסאפ», או מוסרים את קוד החדר ואת הכתובת grocerypair.com.",
+      a: "בחלל לוחצים על «שלח חלל בוואטסאפ», או מוסרים את קוד החלל ואת הכתובת grocerypair.com.",
     },
     {
-      q: "שכחתי את קוד החדר. מה עושים?",
-      a: "הקוד מופיע בראש מסך הרשימות. אחרי יציאה, האפליקציה יכולה להציע לחזור לחדר האחרון במכשיר הזה.",
+      q: "שכחתי את קוד החלל. מה עושים?",
+      a: "הקוד מופיע בראש מסך הרשימות. אחרי יציאה, האפליקציה יכולה להציע לחזור לחלל האחרון במכשיר הזה.",
     },
     {
       q: "מי יכול לראות את הרשימות שלי?",
-      a: "כל מי שיש לו את קוד החדר. התייחסו אליו כמו למפתח הבית — רק למי שקונה איתכם.",
+      a: "כל מי שיש לו את קוד החלל. התייחסו אליו כמו למפתח הבית — רק למי שקונה איתכם.",
     },
     {
       q: "זה עובד באייפון ובאנדרואיד?",
@@ -184,7 +184,7 @@ export const FAQ_ITEMS = {
     },
     {
       q: "איך עובד קלט קולי?",
-      a: "במסך הרשימה לוחצים על המיקרופון ואומרים פריטים (אפשר לעבור בין עברית לאנגלית). הם נוספים לכולם בחדר.",
+      a: "במסך הרשימה לוחצים על המיקרופון ואומרים פריטים (אפשר לעבור בין עברית לאנגלית). הם נוספים לכולם בחלל.",
     },
     {
       q: "איך מוחקים רשימה?",
@@ -196,7 +196,7 @@ export const FAQ_ITEMS = {
     },
     {
       q: "איך מתחילים?",
-      a: "בדף הבית נותנים שם לחלל המשפחתי ומשתפים את קוד החדר. זה הכל.",
+      a: "בדף הבית נותנים שם לחלל הקניות ומשתפים את קוד החלל. זה הכל.",
     },
   ],
 };
@@ -207,13 +207,13 @@ export const PAGE_SEO = {
     en: {
       title: "About GroceryPair – Shared Shopping List App",
       description:
-        "GroceryPair is a free shared shopping list for families. Create a room, share a code, and shop together in real time.",
+        "GroceryPair is a free shared shopping list for families. Create a shopping space, share a code, and shop together in real time.",
       h1: "About GroceryPair",
     },
     he: {
       title: "אודות GroceryPair – רשימת קניות משותפת",
       description:
-        "GroceryPair היא רשימת קניות משותפת חינמית למשפחות. צרו חדר, שתפו קוד, וקנו ביחד בזמן אמת.",
+        "GroceryPair היא רשימת קניות משותפת חינמית למשפחות. צרו חלל קניות, שתפו קוד, וקנו ביחד בזמן אמת.",
       h1: "אודות GroceryPair",
     },
   },
@@ -222,13 +222,13 @@ export const PAGE_SEO = {
     en: {
       title: "GroceryPair FAQ – Shared Shopping List Help",
       description:
-        "Answers about GroceryPair: room codes, sharing, offline use, voice input, and how to get started.",
+        "Answers about GroceryPair: space codes, sharing, offline use, voice input, and how to get started.",
       h1: "GroceryPair FAQ",
     },
     he: {
       title: "שאלות נפוצות – GroceryPair רשימת קניות משותפת",
       description:
-        "תשובות על GroceryPair: קוד חדר, שיתוף, שימוש בלי אינטרנט, קלט קולי ואיך מתחילים.",
+        "תשובות על GroceryPair: קוד חלל, שיתוף, שימוש בלי אינטרנט, קלט קולי ואיך מתחילים.",
       h1: "שאלות נפוצות",
     },
   },
@@ -237,13 +237,13 @@ export const PAGE_SEO = {
     en: {
       title: "Privacy Policy – GroceryPair",
       description:
-        "How GroceryPair handles room data, cookies, and analytics. No accounts — access is your room code.",
+        "How GroceryPair handles shopping space data, cookies, and analytics. No accounts — access is your space code.",
       h1: "Privacy Policy",
     },
     he: {
       title: "מדיניות פרטיות – GroceryPair",
       description:
-        "איך GroceryPair מטפלת בנתוני חדרים, עוגיות ואנליטיקה. אין חשבונות — הגישה היא קוד החדר.",
+        "איך GroceryPair מטפלת בנתוני חללי קניות, עוגיות ואנליטיקה. אין חשבונות — הגישה היא קוד החלל.",
       h1: "מדיניות פרטיות",
     },
   },

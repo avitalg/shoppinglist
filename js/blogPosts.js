@@ -86,7 +86,7 @@ export const BLOG_POSTS = [
             "Here's how it works with GroceryPair, which is free and needs no sign-up:",
           ],
           items: [
-            "Create a room. Open GroceryPair and create a new list. You'll get a short room code.",
+            "Create a shopping space. Open GroceryPair and create a new list. You'll get a short space code.",
             "Share the code. Send it to your partner, kids or roommates over WhatsApp or text.",
             "They join. They open GroceryPair, enter the code, and they're in. No account and no password.",
             "Start adding. Type items, or use voice input when your hands are full.",
@@ -125,7 +125,7 @@ export const BLOG_POSTS = [
           faqs: [
             {
               q: "Is there a free shared shopping list app?",
-              a: "Yes. GroceryPair is free and needs no sign-up. You create a room, share the code, and everyone sees the same list.",
+              a: "Yes. GroceryPair is free and needs no sign-up. You create a shopping space, share the code, and everyone sees the same list.",
             },
             {
               q: "Can I share a shopping list between iPhone and Android?",
@@ -137,7 +137,7 @@ export const BLOG_POSTS = [
             },
             {
               q: "How many people can share one list?",
-              a: "As many as you invite with the room code: a couple, a family or a whole apartment of roommates.",
+              a: "As many as you invite with the space code: a couple, a family or a whole apartment of roommates.",
             },
             {
               q: "Is GroceryPair available in Hebrew?",
@@ -215,7 +215,7 @@ export const BLOG_POSTS = [
             "כך זה עובד ב-GroceryPair, בחינם ובלי הרשמה:",
           ],
           items: [
-            "יוצרים חדר. פותחים את GroceryPair ויוצרים רשימה חדשה. מקבלים קוד חדר קצר.",
+            "יוצרים חלל קניות. פותחים את GroceryPair ויוצרים רשימה חדשה. מקבלים קוד חלל קצר.",
             "שולחים את הקוד. שולחים אותו לבן הזוג, לילדים או לשותפים בוואטסאפ.",
             "הם מצטרפים. פותחים את GroceryPair, מקלידים את הקוד, וזהו. בלי חשבון ובלי סיסמה.",
             "מוסיפים פריטים. מקלידים, או משתמשים בהקלטה קולית כשהידיים מלאות.",
@@ -254,7 +254,7 @@ export const BLOG_POSTS = [
           faqs: [
             {
               q: "יש אפליקציה חינמית לרשימת קניות משותפת?",
-              a: "כן. GroceryPair חינמית ולא דורשת הרשמה. יוצרים חדר, שולחים קוד, וכולם רואים את אותה רשימה.",
+              a: "כן. GroceryPair חינמית ולא דורשת הרשמה. יוצרים חלל קניות, שולחים קוד, וכולם רואים את אותה רשימה.",
             },
             {
               q: "אפשר לשתף רשימה בין אייפון לאנדרואיד?",
@@ -266,7 +266,7 @@ export const BLOG_POSTS = [
             },
             {
               q: "כמה אנשים יכולים לשתף רשימה אחת?",
-              a: "כמה שתזמינו עם קוד החדר: זוג, משפחה או דירת שותפים שלמה.",
+              a: "כמה שתזמינו עם קוד החלל: זוג, משפחה או דירת שותפים שלמה.",
             },
             {
               q: "האפליקציה בעברית?",
@@ -794,7 +794,7 @@ export const BLOG_POSTS = [
             "You don't need another subscription. GroceryPair is a free shared shopping list in the browser. Here's how a family gets on one list.",
           ],
           items: [
-            "Create a room. Open GroceryPair, name the space something everyone recognizes, and you get a short room code. No account.",
+            "Create a shopping space. Open GroceryPair, name it something everyone recognizes, and you get a short space code. No account.",
             "Invite your family. Send the code, or share it on WhatsApp. They join with the code. Nothing to register.",
             "Add a list. Tap + List and name it Home Groceries. Everyone adds items as they run out.",
             "Shop together, even when apart. Whoever is at the store sees the latest list and checks items off as they go.",
@@ -827,19 +827,19 @@ export const BLOG_POSTS = [
             },
             {
               q: "Can my whole family see updates in real time?",
-              a: "Yes. When anyone adds or checks off an item, the change shows up for everyone in the room.",
+              a: "Yes. When anyone adds or checks off an item, the change shows up for everyone in the space.",
             },
             {
               q: "Does everyone need to create an account?",
-              a: "No. Family members join with the room code. There is nothing to register.",
+              a: "No. Family members join with the space code. There is nothing to register.",
             },
             {
               q: "Can I use a shared grocery list with my partner or roommates too?",
-              a: "Yes. The same room works for couples, roommates, and anyone who shops for the same home. It is a grocery list app for couples as well as families.",
+              a: "Yes. The same shopping space works for couples, roommates, and anyone who shops for the same home. It is a grocery list app for couples as well as families.",
             },
             {
               q: "Can I have more than one shared list?",
-              a: "Yes. A room can hold separate lists for groceries, household supplies, and different stores.",
+              a: "Yes. A shopping space can hold separate lists for groceries, household supplies, and different stores.",
             },
             {
               q: "What's the best way to share a grocery list with family?",
@@ -909,7 +909,7 @@ export const BLOG_POSTS = [
             "לא צריך עוד מנוי. GroceryPair היא רשימת קניות משותפת חינמית בדפדפן. כך משפחה עולה על רשימה אחת.",
           ],
           items: [
-            "יוצרים חדר. פותחים את GroceryPair, נותנים שם שכולם מזהים, ומקבלים קוד חדר קצר. בלי חשבון.",
+            "יוצרים חלל קניות. פותחים את GroceryPair, נותנים שם שכולם מזהים, ומקבלים קוד חלל קצר. בלי חשבון.",
             "מזמינים את המשפחה. שולחים את הקוד, או משתפים בוואטסאפ. מצטרפים עם הקוד. אין מה להירשם.",
             "מוסיפים רשימה. לוחצים על «רשימה +» וקוראים לה מצרכים לבית. כל אחד מוסיף פריטים כשהם נגמרים.",
             "קונים ביחד, גם כשלא ביחד. מי שבסופר רואה את הרשימה העדכנית ומסמן פריטים תוך כדי.",
@@ -942,19 +942,19 @@ export const BLOG_POSTS = [
             },
             {
               q: "כל המשפחה רואה עדכונים בזמן אמת?",
-              a: "כן. כשמישהו מוסיף פריט או מסמן אותו, השינוי מופיע אצל כולם בחדר.",
+              a: "כן. כשמישהו מוסיף פריט או מסמן אותו, השינוי מופיע אצל כולם בחלל.",
             },
             {
               q: "כולם צריכים ליצור חשבון?",
-              a: "לא. בני המשפחה מצטרפים עם קוד החדר. אין הרשמה.",
+              a: "לא. בני המשפחה מצטרפים עם קוד החלל. אין הרשמה.",
             },
             {
               q: "אפשר להשתמש ברשימה משותפת גם עם בן או בת זוג או עם שותפים לדירה?",
-              a: "כן. אותו חדר מתאים לזוגות, לשותפים ולכל מי שקונה לאותו בית.",
+              a: "כן. אותו חלל קניות מתאים לזוגות, לשותפים ולכל מי שקונה לאותו בית.",
             },
             {
               q: "אפשר יותר מרשימה משותפת אחת?",
-              a: "כן. בחדר אפשר להחזיק רשימות נפרדות למכולת, למוצרי בית ולחנויות שונות.",
+              a: "כן. בחלל אפשר להחזיק רשימות נפרדות למכולת, למוצרי בית ולחנויות שונות.",
             },
             {
               q: "מה הדרך הכי טובה לשתף רשימת קניות עם המשפחה?",
@@ -1797,7 +1797,7 @@ export const BLOG_POSTS = [
           h2: "Turn this checklist into a shared grocery list",
           paragraphs: [
             "Shopping with someone else? Turn this checklist into a shared grocery list and let everyone add or check off items in real time.",
-            "A paper printable grocery list works for one shopper. When a partner, roommate, or family member also adds milk from home — or marks eggs done in the dairy aisle — a shared list stays accurate for everyone. That’s where GroceryPair fits: one free room, a short invite code, and a live weekly shopping list on every phone.",
+            "A paper printable grocery list works for one shopper. When a partner, roommate, or family member also adds milk from home — or marks eggs done in the dairy aisle — a shared list stays accurate for everyone. That’s where GroceryPair fits: one free shopping space, a short invite code, and a live weekly shopping list on every phone.",
             "Copy the categories you need, skip what you don’t, and keep refining your ultimate weekly grocery list until it matches how your household actually eats.",
           ],
         },
@@ -1961,7 +1961,7 @@ export const BLOG_POSTS = [
           h2: "הפכו את הרשימה לרשימת קניות משותפת",
           paragraphs: [
             "קונים עם מישהו נוסף? הפכו את רשימת הבדיקה הזו לרשימת קניות משותפת ותנו לכולם להוסיף או לסמן פריטים בזמן אמת.",
-            "רשימה מודפסת עובדת לקונה אחד. כשבן/בת זוג, שותף לדירה או בן משפחה גם מוסיפים חלב מהבית — או מסמנים ביצים במחלקת החלב — רשימה משותפת נשארת מדויקת לכולם. כאן GroceryPair נכנסת לתמונה: חדר חינמי אחד, קוד הזמנה קצר, ורשימת קניות שבועית חיה בכל טלפון.",
+            "רשימה מודפסת עובדת לקונה אחד. כשבן/בת זוג, שותף לדירה או בן משפחה גם מוסיפים חלב מהבית — או מסמנים ביצים במחלקת החלב — רשימה משותפת נשארת מדויקת לכולם. כאן GroceryPair נכנסת לתמונה: חלל קניות חינמי אחד, קוד הזמנה קצר, ורשימת קניות שבועית חיה בכל טלפון.",
             "העתיקו את הקטגוריות שצריך, דלגו על מה שלא, והמשיכו לדייק את רשימת הקניות השבועית עד שתתאים לאיך שהבית שלכם באמת אוכל.",
           ],
         },
@@ -1994,7 +1994,7 @@ export const BLOG_POSTS = [
           h2: "How real-time shared grocery lists work",
           paragraphs: [
             "A real time grocery list is a single list that syncs instantly for everyone who shares it. When your partner adds bananas at home, you see bananas on your phone at the store. When you check off bananas in the produce aisle, the item is marked done for both of you.",
-            "With GroceryPair, you create a free room, share a short code (or a WhatsApp invite), and both join the same space. There’s no account signup — just a shared grocery list you can open on any phone or computer. Add items, assign notes like “2% milk,” and organize by category so the store trip follows a natural path.",
+            "With GroceryPair, you create a free shopping space, share a short code (or a WhatsApp invite), and both join the same space. There’s no account signup — just a shared grocery list you can open on any phone or computer. Add items, assign notes like “2% milk,” and organize by category so the store trip follows a natural path.",
             "That’s the core idea of a shared shopping list: one source of truth, updated live, so you’re not managing versions of the same list in three different apps.",
           ],
         },
@@ -2004,7 +2004,7 @@ export const BLOG_POSTS = [
             "Some weeks you shop together. Other weeks one person runs into the store while the other finishes dinner prep. A shared grocery list for couples supports both styles.",
             "Split by aisle: one person handles produce and dairy while the other does pantry and household. Because the list updates in real time, you can each check items off without texting “got the chicken.”",
             "Split by errand: leave the full list open. Whoever is nearer the store picks up what’s left. Notes on items (“ripe avocados,” “store brand ok”) remove the back-and-forth that usually eats into the trip.",
-            "You can also keep more than one list in the same room — weekly groceries, party supplies, pharmacy — so the shared shopping list stays clear instead of becoming one endless dump.",
+            "You can also keep more than one list in the same space — weekly groceries, party supplies, pharmacy — so the shared shopping list stays clear instead of becoming one endless dump.",
           ],
         },
         {
@@ -2020,7 +2020,7 @@ export const BLOG_POSTS = [
           paragraphs: [
             "Notes apps are fine for a solo list, but they rarely feel built for two people editing at once. You get conflicting copies, unclear check-offs, and little structure for categories or store flow.",
             "Messaging apps turn the list into chat history. Items get buried, edits are awkward, and there’s no clean way for both of you to mark what’s already in the cart.",
-            "A dedicated shared grocery list — especially a grocery list app for couples that syncs in real time — is designed for that exact job: add, note, categorize, check off, and stay aligned while one or both of you are shopping. GroceryPair is free, works in the browser on iPhone and Android, and starts with a room code instead of another password to remember.",
+            "A dedicated shared grocery list — especially a grocery list app for couples that syncs in real time — is designed for that exact job: add, note, categorize, check off, and stay aligned while one or both of you are shopping. GroceryPair is free, works in the browser on iPhone and Android, and starts with a space code instead of another password to remember.",
           ],
         },
       ],
@@ -2047,7 +2047,7 @@ export const BLOG_POSTS = [
           h2: "איך עובדות רשימות קניות משותפות בזמן אמת",
           paragraphs: [
             "רשימת קניות בזמן אמת היא רשימה אחת שמסתנכרנת מיידית לכולם שמשתפים אותה. כשבני הזוג מוסיפים בננות בבית, אתם רואים אותן בטלפון בסופר. כשמסמנים בננות במחלקת הירקות — הסימון מופיע אצל שניכם.",
-            "ב־GroceryPair יוצרים חדר חינמי, משתפים קוד קצר (או הזמנה בוואטסאפ), ושניכם נכנסים לאותו חלל. בלי הרשמה — רק רשימת קניות משותפת בכל טלפון או מחשב. מוסיפים פריטים, הערות כמו «חלב 2%», ומארגנים לפי קטגוריה כדי שהסיבוב בסופר יהיה מסודר.",
+            "ב־GroceryPair יוצרים חלל קניות חינמי, משתפים קוד קצר (או הזמנה בוואטסאפ), ושניכם נכנסים לאותו חלל. בלי הרשמה — רק רשימת קניות משותפת בכל טלפון או מחשב. מוסיפים פריטים, הערות כמו «חלב 2%», ומארגנים לפי קטגוריה כדי שהסיבוב בסופר יהיה מסודר.",
             "זו ליבת הרעיון של רשימת קניות משותפת: מקור אמת אחד, מעודכן בשידור חי, בלי לנהל גרסאות ב שלוש אפליקציות שונות.",
           ],
         },
@@ -2057,7 +2057,7 @@ export const BLOG_POSTS = [
             "יש שבועות שקונים ביחד, ויש שבועות שאחד נכנס לסופר והשני מסיים בבית. רשימת קניות משותפת לזוגות תומכת בשני הסגנונות.",
             "חלוקה לפי מחלקות: אחד ירקות וחלב, השני מזווה ובית. כי הרשימה מתעדכנת בזמן אמת, אפשר לסמן בלי לשלוח «לקחתי עוף».",
             "חלוקה לפי סיבוב: משאירים את הרשימה פתוחה. מי שקרוב לסופר משלים מה שנשאר. הערות על פריטים («אבוקדו בשל», «מותג ביתי בסדר») חוסכות את ההודעות שמאריכות את הקניות.",
-            "אפשר גם כמה רשימות באותו חדר — קניות שבועיות, מסיבה, בית מרקחת — כדי שהרשימה המשותפת תישאר ברורה ולא הופכת לערימה אחת אינסופית.",
+            "אפשר גם כמה רשימות באותו חלל — קניות שבועיות, מסיבה, בית מרקחת — כדי שהרשימה המשותפת תישאר ברורה ולא הופכת לערימה אחת אינסופית.",
           ],
         },
         {
@@ -2073,7 +2073,7 @@ export const BLOG_POSTS = [
           paragraphs: [
             "אפליקציות פתקים טובות לרשימה אישית, אבל פחות נוחות כששניים עורכים במקביל. מתקבלות עותקים מתנגשים, סימונים לא ברורים, ומעט מבנה לקטגוריות או למסלול בסופר.",
             "אפליקציות מסרים הופכות את הרשימה להיסטוריית צ׳אט. פריטים נקברים, עריכות מסורבלות, ואין דרך נקייה ששניכם תסמנו מה כבר בעגלה.",
-            "רשימת קניות משותפת ייעודית — במיוחד אפליקציה לזוגות שמסתנכרנת בזמן אמת — בנויה בדיוק לזה: להוסיף, להעיר, לסווג, לסמן ולהישאר מתואמים כשאחד או שניכם בסופר. GroceryPair חינמית, עובדת בדפדפן באייפון ובאנדרואיד, ומתחילה עם קוד חדר במקום עוד סיסמה לזכור.",
+            "רשימת קניות משותפת ייעודית — במיוחד אפליקציה לזוגות שמסתנכרנת בזמן אמת — בנויה בדיוק לזה: להוסיף, להעיר, לסווג, לסמן ולהישאר מתואמים כשאחד או שניכם בסופר. GroceryPair חינמית, עובדת בדפדפן באייפון ובאנדרואיד, ומתחילה עם קוד חלל במקום עוד סיסמה לזכור.",
           ],
         },
       ],
