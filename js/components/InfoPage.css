@@ -50,7 +50,9 @@
 }
 
 .site-brand-mark {
-  font-size: 1.35rem;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 
 .site-header-links {
@@ -139,7 +141,8 @@
   }
 
   .site-brand-mark {
-    font-size: 1.2rem;
+    width: 26px;
+    height: 26px;
   }
 
   .site-menu-toggle {
