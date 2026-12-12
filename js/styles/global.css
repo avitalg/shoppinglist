@@ -271,3 +271,10 @@ input[type="text"]:focus {
   letter-spacing: 0.08em;
   opacity: 0.75;
 }
+
+/* Shared SVG icon set (js/components/Icon.jsx) */
+.icon-svg {
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+[dir="rtl"] .icon-svg.icon-flip-rtl { transform: scaleX(-1); }

@@ -5,6 +5,7 @@ import { db, collection, doc, deleteDoc, onSnapshot, query, orderBy } from "../f
 import { formatDate } from "../utils.js";
 import { useT } from "../i18n.js";
 import { trackEvent } from "../analytics.js";
+import Icon, { CategoryIcon } from "./Icon.jsx";
 
 export default function HistoryView({ session, onBack }) {
   const t = useT();
@@ -56,7 +57,7 @@ export default function HistoryView({ session, onBack }) {
   return (
     <div>
       <div className="header">
-        <button className="back-btn" onClick={onBack}>←</button>
+        <button className="back-btn" onClick={onBack} aria-label={t("back")}><Icon name="back" size="1.4rem" /></button>
         <h1>{t("listHistoryTitle")}</h1>
       </div>
 
@@ -70,7 +71,7 @@ export default function HistoryView({ session, onBack }) {
 
         {!loading && lists.length === 0 && (
           <div className="empty-state">
-            <div className="icon">📂</div>
+            <div className="icon"><Icon name="folder" size="1em" /></div>
             <p>{t("noArchivedLists")}</p>
           </div>
         )}
@@ -79,7 +80,7 @@ export default function HistoryView({ session, onBack }) {
           <div key={list.id} className="archive-card" onClick={() => toggleExpand(list.id)}>
             <div className="archive-card-header">
               <div>
-                <h4>📋 {list.name}</h4>
+                <h4><Icon name="list" size="1em" /> {list.name}</h4>
                 <p>
                   {t("itemsCount", (list.items || []).length)} · {formatDate(list.createdAt)}
                 </p>
@@ -95,7 +96,7 @@ export default function HistoryView({ session, onBack }) {
                 }}
                 onPointerDown={e => e.stopPropagation()}
               >
-                ✕
+                <Icon name="x" size="1.1em" />
               </button>
             </div>
 
@@ -106,7 +107,7 @@ export default function HistoryView({ session, onBack }) {
                     key={item.id}
                     className={item.checked ? "archive-item--checked" : ""}
                   >
-                    {item.checked ? "✓" : "○"} {item.text}
+                    <Icon name={item.checked ? "check" : "circle"} size="0.9em" /> {item.text}
                     {item.assignedTo ? ` (${item.assignedTo})` : ""}
                   </div>
                 ))}

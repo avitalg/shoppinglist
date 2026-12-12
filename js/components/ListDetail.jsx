@@ -16,6 +16,8 @@ import { syncPendingChecks } from "../syncPendingChecks.js";
 import { useT, LanguageContext } from "../i18n.js";
 import { trackEvent, mapVoiceError } from "../analytics.js";
 import { useRecordGroceriesEnabled } from "../flags.js";
+import Icon, { CategoryIcon } from "./Icon.jsx";
+
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -38,11 +40,11 @@ function ItemRow({ item, onToggle, onDelete }) {
       />
       <div className="item-body">
         <div className={`item-text ${item.checked ? "checked" : ""}`}>{item.text}</div>
-        {item.note       && <div className="item-note">📝 {item.note}</div>}
-        {item.assignedTo && <div className="item-assigned">👤 {item.assignedTo}</div>}
+        {item.note       && <div className="item-note"><Icon name="note" size="0.9em" /> {item.note}</div>}
+        {item.assignedTo && <div className="item-assigned"><Icon name="user" size="0.9em" /> {item.assignedTo}</div>}
       </div>
       <button className="item-delete" onClick={() => onDelete(item.id)} aria-label={t("deleteItem")}>
-        ✕
+        <Icon name="x" size="1.1em" />
       </button>
     </div>
   );
@@ -69,7 +71,7 @@ function CategorySection({ category, items, onToggle, onDelete }) {
         style={{ "--cat-color": `var(${category.color})` }}
         aria-expanded={!collapsed}
       >
-        <span className="category-icon">{category.icon}</span>
+        <span className="category-icon"><CategoryIcon category={category} size="1.1em" /></span>
         <span className="category-label">{catLabel}</span>
         <span className="category-count">
           {uncheckedCount > 0
@@ -77,7 +79,7 @@ function CategorySection({ category, items, onToggle, onDelete }) {
             : <span className="category-done">{t("doneLabel")}</span>
           }
         </span>
-        <span className="category-chevron">{collapsed ? "›" : "⌄"}</span>
+        <span className="category-chevron">{collapsed ? <Icon name="chevronRight" className="icon-flip-rtl" size="1em" /> : <Icon name="chevronDown" size="1em" />}</span>
       </button>
 
       {!collapsed && (
@@ -607,7 +609,7 @@ export default function ListDetail({ list, session, onBack }) {
     <div className="list-detail">
       {/* Header */}
       <div className="header">
-        <button className="back-btn" onClick={onBack}>←</button>
+        <button className="back-btn" onClick={onBack} aria-label={t("back")}><Icon name="back" size="1.4rem" /></button>
         {editingName ? (
           <input
             ref={nameRef}
@@ -623,20 +625,20 @@ export default function ListDetail({ list, session, onBack }) {
         ) : (
           <h1 className="editable" onClick={() => setEditingName(true)} title={t("tapToRename")}>
             {liveList.name}
-            <span className="rename-hint">✏️</span>
+            <span className="rename-hint"><Icon name="pencil" size="0.9em" /></span>
           </h1>
         )}
         {checked.length > 0 && (
           <button className="btn btn-gray btn-sm" onClick={() => setConfirmAction("clear")}>{t("clearChecked")}</button>
         )}
-        <button className="btn btn-gray btn-sm" onClick={shareList} title={t("shareList")}>↗</button>
-        <button className="btn btn-gray btn-sm" onClick={archiveList} title={t("archiveList")}>📦</button>
-        <button className="btn btn-gray btn-sm" onClick={() => setConfirmAction("delete")} title={t("deleteList")} aria-label={t("deleteList")}>🗑</button>
+        <button className="btn btn-gray btn-sm" onClick={shareList} title={t("shareList")} aria-label={t("shareList")}><Icon name="share" size="1.1em" /></button>
+        <button className="btn btn-gray btn-sm" onClick={archiveList} title={t("archiveList")} aria-label={t("archiveList")}><Icon name="archive" size="1.1em" /></button>
+        <button className="btn btn-gray btn-sm" onClick={() => setConfirmAction("delete")} title={t("deleteList")} aria-label={t("deleteList")}><Icon name="trash" size="1.1em" /></button>
       </div>
 
       {error && (
         <div className="error-banner" role="alert" onClick={() => setError("")}>
-          ⚠️ {error}
+          <Icon name="alert" size="1em" /> {error}
         </div>
       )}
 
@@ -644,7 +646,7 @@ export default function ListDetail({ list, session, onBack }) {
       <div className="body">
         {items.length === 0 && (
           <div className="empty-state">
-            <div className="icon">🛒</div>
+            <div className="icon"><Icon name="cart" size="1em" /></div>
             <p>{t("emptyList")}</p>
           </div>
         )}
@@ -666,7 +668,7 @@ export default function ListDetail({ list, session, onBack }) {
           <div className="suggestions">
             {suggestions.map(s => (
               <div key={s} className="suggestion-item" onPointerDown={() => addItem(s)}>
-                <span className="suggestion-cat-icon">{detectCategory(s).icon}</span>
+                <span className="suggestion-cat-icon"><CategoryIcon category={detectCategory(s)} size="1em" /></span>
                 {s}
               </div>
             ))}
@@ -713,10 +715,10 @@ export default function ListDetail({ list, session, onBack }) {
               aria-label={voice.listening ? t("stopRecording") : t("speakToAdd")}
               title={voice.listening ? t("stopRecording") : t("speakToAdd")}
             >
-              🎙
+              <Icon name="mic" size="1.2em" />
             </button>
           )}
-          <button className="btn btn-green" onClick={() => addItem()}>+</button>
+          <button className="btn btn-green" onClick={() => addItem()} aria-label={t("addItemPlaceholder")}><Icon name="plus" size="1.2em" strokeWidth={2.5} /></button>
         </div>
 
         {/* Category pill — always visible, auto-updates as you type */}
@@ -730,7 +732,7 @@ export default function ListDetail({ list, session, onBack }) {
                 onClick={() => setCategory(cat.id)}
                 title={lang === "en" ? (cat.labelEn || cat.label) : cat.label}
               >
-                {cat.icon} {lang === "en" ? (cat.labelEn || cat.label) : cat.label}
+                <CategoryIcon category={cat} size="1em" /> {lang === "en" ? (cat.labelEn || cat.label) : cat.label}
               </button>
             ))}
           </div>

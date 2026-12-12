@@ -4,6 +4,7 @@ import { LanguageContext, useT } from "../i18n.js";
 import { SITE, blogIndexPath } from "../seoPages.js";
 import { useCookieConsent } from "./CookieBar.jsx";
 import "./InfoPage.css";
+import Icon from "./Icon.jsx";
 
 /**
  * Sets document title, description, canonical, Open Graph, Twitter, and hreflang.
@@ -136,7 +137,7 @@ export function SiteHeader({ lang, onLangChange, homeTo = "/" }) {
   return (
     <header className={`site-header${menuOpen ? " is-menu-open" : ""}`} ref={headerRef}>
       <Link to={homeTo} className="site-brand">
-        <span className="site-brand-mark" aria-hidden="true">🛒</span>
+        <span className="site-brand-mark" aria-hidden="true"><Icon name="cart" size="1.2em" /></span>
         <span>GroceryPair</span>
       </Link>
       <nav
@@ -233,7 +234,7 @@ export default function InfoPage({ title, eyebrow, lang, onLangChange, homeTo, c
           onClick={() => navigate(homeTo)}
           aria-label={t("back")}
         >
-          ←
+          <Icon name="back" size="1.4rem" />
         </button>
         <div className="header-title-wrap">
           {eyebrow && <p className="header-eyebrow">{eyebrow}</p>}
