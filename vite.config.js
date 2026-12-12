@@ -51,6 +51,8 @@ export default defineConfig({
       // even when the device is completely offline.
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2}"],
+        // Only link-preview crawlers fetch this; no need to precache it.
+        globIgnores: ["**/og-image.png"],
         // Firestore uses long-polling XHR — don't cache Firebase API calls.
         navigateFallback: "index.html",
         // Don't SPA-fallback real files (sitemap, robots, verification HTML, images).
