@@ -363,6 +363,12 @@
     border: 1px solid var(--border);
     padding: 16px 18px;
     border-radius: 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .site-page-main .feature-text {
+    padding-top: 0;
   }
 
   .site-page-main .faq-list {
@@ -593,6 +599,25 @@
   border-radius: 12px;
   padding: 12px 14px;
   color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: var(--green-d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-text {
+  padding-top: 7px;
 }
 
 .blog-meta {

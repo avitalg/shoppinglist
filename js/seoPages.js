@@ -138,7 +138,7 @@ export const FAQ_ITEMS = {
     },
     {
       q: "How do I delete a list?",
-      a: "On the lists screen tap ✕, or open a list and tap the trash icon. You’ll be asked to confirm. Archiving (📦) keeps it in List History instead.",
+      a: "On the lists screen tap ✕, or open a list and tap the trash icon. You’ll be asked to confirm. Archiving keeps it in List History instead.",
     },
     {
       q: "Is there Hebrew support?",
@@ -188,7 +188,7 @@ export const FAQ_ITEMS = {
     },
     {
       q: "איך מוחקים רשימה?",
-      a: "במסך הרשימות לוחצים ✕, או בתוך רשימה על אייקון הפח. תופיע בקשת אישור. ארכיון (📦) שומר אותה בהיסטוריה במקום למחוק.",
+      a: "במסך הרשימות לוחצים ✕, או בתוך רשימה על אייקון הפח. תופיע בקשת אישור. ארכיון שומר אותה בהיסטוריה במקום למחוק.",
     },
     {
       q: "יש תמיכה בעברית?",

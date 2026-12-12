@@ -3,9 +3,17 @@ import { Link } from "react-router-dom";
 import { useT } from "../i18n.js";
 import { aboutJsonLd, marketingHomePath } from "../seoPages.js";
 import { MarketingPage, usePageMeta } from "./InfoPage.jsx";
+import Icon from "./Icon.jsx";
 import "./InfoPage.css";
 
 const ABOUT_LD_ID = "about-jsonld";
+
+const FEATURES = [
+  { icon: "cart", key: "aboutFeature1" },
+  { icon: "produce", key: "aboutFeature3" },
+  { icon: "offline", key: "aboutFeature4" },
+  { icon: "globe", key: "aboutFeature5" },
+];
 
 export default function AboutPage({ lang, onLangChange, session }) {
   const t = useT();
@@ -45,10 +53,12 @@ export default function AboutPage({ lang, onLangChange, session }) {
       <section className="site-section">
         <h2>{t("aboutFeaturesTitle")}</h2>
         <ul className="feature-list">
-          <li>{t("aboutFeature1")}</li>
-          <li>{t("aboutFeature3")}</li>
-          <li>{t("aboutFeature4")}</li>
-          <li>{t("aboutFeature5")}</li>
+          {FEATURES.map(({ icon, key }) => (
+            <li key={key}>
+              <span className="feature-icon"><Icon name={icon} size="1.3em" /></span>
+              <span className="feature-text">{t(key)}</span>
+            </li>
+          ))}
         </ul>
       </section>
 
