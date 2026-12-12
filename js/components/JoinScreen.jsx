@@ -8,6 +8,9 @@ import { useT, LanguageContext } from "../i18n.js";
 import { CATEGORIES, CATEGORY_BY_ID } from "../categories.js";
 import { HOME_SEO, PILLAR_SLUG, SHARED_LIST_SLUG, blogPostPath, pageHreflang } from "../seoPages.js";
 import { trackEvent } from "../analytics.js";
+import {
+  codeShape, createFailureReason, describeThrown, normalizeRoomCode, roomCodeProblem,
+} from "../roomFailures.js";
 import { SiteFooter, SiteHeader, usePageMeta } from "./InfoPage.jsx";
 
 const PREVIEW_CATEGORIES = ["produce", "meat", "dairy"];
@@ -236,13 +239,13 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
         setError(t("roomNoLongerExists"));
         setLastRoom(null);
         LS.set("fc_last_room", null);
-        trackEvent("join_room_failed", { reason: "gone" });
+        trackEvent("join_room_failed", { reason: "gone", method: "rejoin" });
         return;
       }
       trackEvent("join_room", { method: "rejoin" });
       onJoin({ roomId: lastRoom.roomId, roomName: lastRoom.roomName });
-    } catch {
-      trackEvent("join_room_failed", { reason: "network" });
+    } catch (err) {
+      trackEvent("join_room_failed", { method: "rejoin", ...describeThrown(err) });
       setError(t("connectFailed"));
     } finally {
       setBusy(false);
@@ -250,8 +253,10 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
   }
 
   async function handleJoin() {
-    if (code.trim().length < 4) {
-      trackEvent("join_room_failed", { reason: "invalid" });
+    const problem = roomCodeProblem(code);
+    if (problem) {
+      // Malformed codes can never exist (rooms are exactly 6 A-Z/0-9), so don't ask Firestore.
+      trackEvent("join_room_failed", { reason: "invalid", detail: problem, method: "code", ...codeShape(code) });
       return setError(t("invalidCode"));
     }
 
@@ -259,18 +264,18 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
     setError("");
 
     try {
-      const roomId = code.trim().toUpperCase();
+      const roomId = normalizeRoomCode(code);
       const snap   = await getDoc(doc(db, "rooms", roomId));
 
       if (!snap.exists()) {
-        trackEvent("join_room_failed", { reason: "not_found" });
+        trackEvent("join_room_failed", { reason: "not_found", method: "code", ...codeShape(code) });
         return setError(t("roomNotFound"));
       }
 
       trackEvent("join_room", { method: "code" });
       onJoin({ roomId, roomName: snap.data().name || roomId });
-    } catch {
-      trackEvent("join_room_failed", { reason: "network" });
+    } catch (err) {
+      trackEvent("join_room_failed", { method: "code", ...describeThrown(err) });
       setError(t("connectFailed"));
     } finally {
       setBusy(false);
@@ -279,7 +284,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
 
   async function handleCreate() {
     if (!spaceName.trim()) {
-      trackEvent("create_room_failed", { reason: "empty_name" });
+      trackEvent("create_room_failed", { reason: "empty_name", name_length: 0 });
       return setError(t("enterSpaceName"));
     }
 
@@ -301,23 +306,25 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
       }
 
       if (!res.ok) {
-        const reason =
-          res.status === 403 ? "bot" : res.status === 400 ? "invalid" : "network";
-        trackEvent("create_room_failed", { reason });
+        trackEvent("create_room_failed", {
+          reason: createFailureReason(res.status),
+          status: res.status,
+          name_length: spaceName.trim().length,
+        });
         setError(data?.error || t("createRoomFailed"));
         return;
       }
 
       if (!data?.roomId) {
-        trackEvent("create_room_failed", { reason: "network" });
+        trackEvent("create_room_failed", { reason: "bad_response", status: res.status });
         setError(t("createRoomFailed"));
         return;
       }
 
       trackEvent("create_room");
       onJoin({ roomId: data.roomId, roomName: data.name || spaceName.trim() });
-    } catch {
-      trackEvent("create_room_failed", { reason: "network" });
+    } catch (err) {
+      trackEvent("create_room_failed", { ...describeThrown(err) });
       setError(t("createRoomFailed"));
     } finally {
       setBusy(false);
