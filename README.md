@@ -1,6 +1,6 @@
 # GroceryPair
 
-A real-time collaborative shopping list app for families. Anyone in the room can add, check off, and manage items — changes appear instantly on every device.
+A real-time collaborative shopping list app for families. Anyone in the shopping space can add, check off, and manage items — changes appear instantly on every device.
 
 ## Features
 
@@ -20,7 +20,7 @@ A real-time collaborative shopping list app for families. Anyone in the room can
 | Build | Vite |
 | Tests | Vitest |
 
-No login required — everyone joins via a shared 6-character room code.
+No login required — everyone joins via a shared 6-character space code.
 
 ## Getting started
 
