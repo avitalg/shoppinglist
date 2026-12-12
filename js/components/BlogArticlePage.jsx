@@ -12,6 +12,7 @@ import {
   resolveBlogHref,
 } from "../seoPages.js";
 import { MarketingPage, usePageMeta } from "./InfoPage.jsx";
+import Icon from "./Icon.jsx";
 import "./InfoPage.css";
 
 const BLOG_POST_LD_ID = "blog-post-jsonld";
@@ -102,7 +103,10 @@ export default function BlogArticlePage({ lang, onLangChange, session }) {
                 id={section.id}
                 className={section.callout ? "blog-callout" : undefined}
               >
-                <h2>{section.h2}</h2>
+                <h2 className={section.icon ? "has-icon" : undefined}>
+                  {section.icon && <Icon name={section.icon} size="1.1em" className="blog-h2-icon" />}
+                  {section.h2}
+                </h2>
                 {(section.paragraphs ?? []).map((paragraph, index) => (
                   <p key={`${section.h2}-${index}`}>
                     <RichText text={paragraph} lang={pageLang} />

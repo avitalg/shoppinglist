@@ -1188,70 +1188,80 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥦 Produce",
+          icon: "produce",
+          h2: "Produce",
           paragraphs: [
             "Buy the fresh items you will eat this week. These five show up in most carts.",
           ],
           items: ["Bananas", "Tomatoes", "Cucumbers", "Carrots", "Onions"],
         },
         {
-          h2: "🥩 Meat & Fish",
+          icon: "meat",
+          h2: "Meat & Fish",
           paragraphs: [
             "Pick the proteins you will cook. You do not need all five if the week only has a few meals at home.",
           ],
           items: ["Chicken breast", "Ground beef", "Salmon", "Tuna", "Turkey"],
         },
         {
-          h2: "🧀 Dairy & Eggs",
+          icon: "dairy",
+          h2: "Dairy & Eggs",
           paragraphs: [
             "These go fast at breakfast and in cooking. Check the fridge before you add them.",
           ],
           items: ["Milk", "Eggs", "Yogurt", "Cheddar cheese", "Butter"],
         },
         {
-          h2: "🥖 Bakery",
+          icon: "bakery",
+          h2: "Bakery",
           paragraphs: [
             "Bread and wraps are the weekly bakery staples. Leave off anything still in the bag.",
           ],
           items: ["Sliced bread", "Pita", "Bagels", "Tortillas", "Hamburger buns"],
         },
         {
-          h2: "🥫 Pantry",
+          icon: "pantry",
+          h2: "Pantry",
           paragraphs: [
             "Pantry goods last longer than produce. Add one only when the package is nearly empty.",
           ],
           items: ["Rice", "Pasta", "Olive oil", "Chickpeas", "Oats"],
         },
         {
-          h2: "❄️ Frozen",
+          icon: "frozen",
+          h2: "Frozen",
           paragraphs: [
             "Frozen food covers a backup meal and a few things that keep after the fresh produce is gone.",
           ],
           items: ["Frozen peas", "Frozen berries", "Ice cream", "Frozen pizza", "Waffles"],
         },
         {
-          h2: "🧃 Beverages",
+          icon: "beverages",
+          h2: "Beverages",
           paragraphs: [
             "Drinks are easy to overbuy. Start with what you finish every week.",
           ],
           items: ["Water", "Coffee", "Black tea", "Lemonade", "Sparkling water"],
         },
         {
-          h2: "🍬 Snacks & Sweets",
+          icon: "snacks",
+          h2: "Snacks & Sweets",
           paragraphs: [
             "Keep this aisle short. Five favorites are enough for the week.",
           ],
           items: ["Chips", "Popcorn", "Dark chocolate", "Pretzels", "Gummy candy"],
         },
         {
-          h2: "🧴 Personal Care",
+          icon: "personal",
+          h2: "Personal Care",
           paragraphs: [
             "Personal care is not a weekly food shop. Replace a bottle when it is actually low.",
           ],
           items: ["Shampoo", "Toothpaste", "Bar soap", "Deodorant", "Sunscreen"],
         },
         {
-          h2: "🧹 Household",
+          icon: "household",
+          h2: "Household",
           paragraphs: [
             "Cleaning and paper goods belong on the list when you are down to the last roll or bottle.",
           ],
@@ -1276,70 +1286,80 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥦 ירקות ופירות",
+          icon: "produce",
+          h2: "ירקות ופירות",
           paragraphs: [
             "קנו את הטרי שתאכלו השבוע. חמשת אלה מופיעים ברוב העגלות.",
           ],
           items: ["בננות", "עגבניות", "מלפפונים", "גזר", "בצל"],
         },
         {
-          h2: "🥩 בשר ודגים",
+          icon: "meat",
+          h2: "בשר ודגים",
           paragraphs: [
             "בחרו את החלבונים שתבשלו. לא חייבים את כל החמישה אם השבוע יש רק כמה ארוחות בבית.",
           ],
           items: ["חזה עוף", "בשר טחון", "סלמון", "טונה", "הודו"],
         },
         {
-          h2: "🧀 חלב וביצים",
+          icon: "dairy",
+          h2: "חלב וביצים",
           paragraphs: [
             "אלה נגמרים מהר בארוחת בוקר ובבישול. בדקו את המקרר לפני שמוסיפים אותם.",
           ],
           items: ["חלב", "ביצים", "יוגורט", "גבינה צהובה", "חמאה"],
         },
         {
-          h2: "🥖 מאפייה",
+          icon: "bakery",
+          h2: "מאפייה",
           paragraphs: [
             "לחם ודברים לעטיפה הם הבסיס השבועי במאפייה. הורידו מהרשימה מה שעדיין בשקית.",
           ],
           items: ["לחם פרוס", "פיתה", "בייגל", "טורטיות", "לחמניות המבורגר"],
         },
         {
-          h2: "🥫 מזווה",
+          icon: "pantry",
+          h2: "מזווה",
           paragraphs: [
             "מצרכי מזווה מחזיקים יותר מירקות. הוסיפו פריט רק כשהאריזה כמעט ריקה.",
           ],
           items: ["אורז", "פסטה", "שמן זית", "חומוס", "שיבולת שועל"],
         },
         {
-          h2: "❄️ קפוא",
+          icon: "frozen",
+          h2: "קפוא",
           paragraphs: [
             "הקפוא מכסה ארוחת גיבוי וכמה דברים שנשארים אחרי שהתוצרת הטרייה נגמרת.",
           ],
           items: ["אפונה קפואה", "פירות יער קפואים", "גלידה", "פיצה קפואה", "וופלים"],
         },
         {
-          h2: "🧃 משקאות",
+          icon: "beverages",
+          h2: "משקאות",
           paragraphs: [
             "משקאות קל לקנות יותר מדי. התחילו במה שנגמר אצלכם כל שבוע.",
           ],
           items: ["מים", "קפה", "תה שחור", "לימונדה", "מים מוגזים"],
         },
         {
-          h2: "🍬 חטיפים",
+          icon: "snacks",
+          h2: "חטיפים",
           paragraphs: [
             "השאירו את המדור הזה קצר. חמישה מועדפים מספיקים לשבוע.",
           ],
           items: ["צ'יפס", "פופקורן", "שוקולד מריר", "פרצל", "סוכריות גומי"],
         },
         {
-          h2: "🧴 טיפוח",
+          icon: "personal",
+          h2: "טיפוח",
           paragraphs: [
             "טיפוח הוא לא קניית אוכל שבועית. מחליפים בקבוק רק כשהוא באמת עומד להיגמר.",
           ],
           items: ["שמפו", "משחת שיניים", "סבון", "דאודורנט", "קרם הגנה"],
         },
         {
-          h2: "🧹 ניקיון ובית",
+          icon: "household",
+          h2: "ניקיון ובית",
           paragraphs: [
             "ניקיון ומוצרי נייר עולים לרשימה כשנשארים הגליל או הבקבוק האחרונים.",
           ],
@@ -1657,7 +1677,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥬 Fruits & vegetables",
+          icon: "produce",
+          h2: "Fruits & vegetables",
           paragraphs: [
             "Aim for a mix of ready-to-eat fruit, salad greens, and a few sturdy vegetables that last the week. Adjust quantities to your household size.",
           ],
@@ -1681,7 +1702,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥩 Meat & protein",
+          icon: "meat",
+          h2: "Meat & protein",
           paragraphs: [
             "Plan two to four proteins for the week and freeze extras if you won’t cook them soon. Include plant-based options if that’s how you eat.",
           ],
@@ -1697,7 +1719,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥛 Dairy",
+          icon: "dairy",
+          h2: "Dairy",
           paragraphs: [
             "Dairy (and dairy alternatives) disappears fast in most households — milk, yogurt, and cheese are the usual weekly staples.",
           ],
@@ -1711,7 +1734,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🍞 Bread & grains",
+          icon: "bakery",
+          h2: "Bread & grains",
           paragraphs: [
             "Keep at least one everyday carb and one backup for busy nights — toast, wraps, rice, or pasta usually cover most weeks.",
           ],
@@ -1726,7 +1750,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧊 Frozen",
+          icon: "frozen",
+          h2: "Frozen",
           paragraphs: [
             "Frozen items stretch a weekly grocery list when fresh produce runs out midweek or you need a no-prep dinner.",
           ],
@@ -1740,7 +1765,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧂 Pantry",
+          icon: "pantry",
+          h2: "Pantry",
           paragraphs: [
             "Pantry staples don’t need buying every week — scan the list and restock only what’s low. This section of a grocery shopping list prevents mid-recipe surprises.",
           ],
@@ -1761,7 +1787,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧼 Cleaning",
+          icon: "household",
+          h2: "Cleaning",
           paragraphs: [
             "Household cleaning runs out on its own schedule. Add these to your weekly grocery checklist when bottles look light — not only when you’re already out.",
           ],
@@ -1777,7 +1804,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧴 Personal care",
+          icon: "personal",
+          h2: "Personal care",
           paragraphs: [
             "Personal care is easy to forget until you’re out. Keep a short weekly shopping list reminder so toothpaste and soap don’t become emergency runs.",
           ],
@@ -1821,7 +1849,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥬 פירות וירקות",
+          icon: "produce",
+          h2: "פירות וירקות",
           paragraphs: [
             "שלבו פרי מוכן לאכילה, ירקות לסלט וכמה ירקות עמידים שמחזיקים שבוע. התאימו כמויות לגודל הבית.",
           ],
@@ -1845,7 +1874,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥩 בשר וחלבון",
+          icon: "meat",
+          h2: "בשר וחלבון",
           paragraphs: [
             "תכננו שניים עד ארבעה חלבונים לשבוע והקפיאו עודפים אם לא תבשלו בקרוב. כללו גם אפשרויות מהצומח אם ככה אתם אוכלים.",
           ],
@@ -1861,7 +1891,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🥛 מוצרי חלב",
+          icon: "dairy",
+          h2: "מוצרי חלב",
           paragraphs: [
             "מוצרי חלב (ותחליפים) נגמרים מהר ברוב הבתים — חלב, יוגורט וגבינה הם בדרך כלל הבסיס השבועי.",
           ],
@@ -1875,7 +1906,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🍞 לחם ודגנים",
+          icon: "bakery",
+          h2: "לחם ודגנים",
           paragraphs: [
             "שמרו לפחות פחמימה יומיומית אחת וגיבוי לערבים עמוסים — לחם, טורטייה, אורז או פסטה מכסים את רוב השבועות.",
           ],
@@ -1890,7 +1922,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧊 קפואים",
+          icon: "frozen",
+          h2: "קפואים",
           paragraphs: [
             "קפואים מאריכים רשימת קניות שבועית כשהירקות הטריים נגמרים באמצע השבוע או שצריך ארוחה בלי הכנה.",
           ],
@@ -1904,7 +1937,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧂 מזווה",
+          icon: "pantry",
+          h2: "מזווה",
           paragraphs: [
             "מצרכי מזווה לא חייבים קנייה כל שבוע — עברו על הרשימה והשלימו רק מה שאוזל. הסעיף הזה ברשימת הקניות מונע הפתעות באמצע המתכון.",
           ],
@@ -1925,7 +1959,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧼 ניקיון",
+          icon: "household",
+          h2: "ניקיון",
           paragraphs: [
             "מוצרי ניקיון נגמרים בלוח זמנים משלהם. הוסיפו אותם לרשימת הבדיקה השבועית כשהבקבוקים נראים קלים — לא רק כשכבר נגמרו.",
           ],
@@ -1941,7 +1976,8 @@ export const BLOG_POSTS = [
           ],
         },
         {
-          h2: "🧴 טיפוח אישי",
+          icon: "personal",
+          h2: "טיפוח אישי",
           paragraphs: [
             "טיפוח אישי קל לשכוח עד שנגמר. שמרו תזכורת קצרה ברשימת הקניות השבועית כדי שמשחת שיניים וסבון לא יהפכו לריצה דחופה.",
           ],
