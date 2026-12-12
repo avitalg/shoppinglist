@@ -2,7 +2,6 @@ import { useState, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./JoinScreen.css";
 import "./ListDetail.css";
-import { db, doc, getDoc } from "../firebase.js";
 import { genCode, LS } from "../utils.js";
 import { useT, LanguageContext } from "../i18n.js";
 import { CATEGORIES, CATEGORY_BY_ID } from "../categories.js";
@@ -80,6 +79,7 @@ function StartPanel({
             <h3>{t("joinRoom")}</h3>
             <div className="input-row">
               <input
+                onFocus={warmFirebase}
                 type="text"
                 placeholder={t("roomCodePlaceholder")}
                 value={code}
@@ -100,6 +100,7 @@ function StartPanel({
           <div className="card">
             <h3>{t("createRoom")}</h3>
             <input
+              onFocus={warmFirebase}
               type="text"
               placeholder={t("spaceNamePlaceholder")}
               value={spaceName}
@@ -211,6 +212,11 @@ function ListPreview() {
   );
 }
 
+/** Firestore is big and only needed once someone joins, so it loads on demand. */
+const loadFirebase = () => import("../firebase.js");
+// Start the download as soon as someone touches the form, before they press Join.
+const warmFirebase = () => { loadFirebase().catch(() => {}); };
+
 export default function JoinScreen({ onJoin, lang, onLangChange }) {
   const t = useT();
   const { pathname } = useLocation();
@@ -235,6 +241,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
     setError("");
 
     try {
+      const { db, doc, getDoc } = await loadFirebase();
       const snap = await getDoc(doc(db, "rooms", lastRoom.roomId));
       if (!snap.exists()) {
         setError(t("roomNoLongerExists"));
@@ -266,6 +273,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
 
     try {
       const roomId = normalizeRoomCode(code);
+      const { db, doc, getDoc } = await loadFirebase();
       const snap   = await getDoc(doc(db, "rooms", roomId));
 
       if (!snap.exists()) {

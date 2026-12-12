@@ -35,6 +35,11 @@ function inlineBuiltCss() {
 }
 
 export default defineConfig({
+  esbuild: {
+    // ~170 library @license comments ship inside the bundle and Lighthouse counts them
+    // as unminified bytes. Licenses stay available in the project's dependencies.
+    legalComments: "none",
+  },
   build: {
     // Publish .map files next to hashed bundles so DevTools and Lighthouse
     // can map minified first-party JS back to the original source.
