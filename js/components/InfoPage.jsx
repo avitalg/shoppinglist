@@ -137,7 +137,7 @@ export function SiteHeader({ lang, onLangChange, homeTo = "/" }) {
   return (
     <header className={`site-header${menuOpen ? " is-menu-open" : ""}`} ref={headerRef}>
       <Link to={homeTo} className="site-brand">
-        <span className="site-brand-mark" aria-hidden="true"><Icon name="cart" size="1.2em" /></span>
+        <img className="site-brand-mark" src="/favicon.svg" alt="" width="28" height="28" />
         <span>GroceryPair</span>
       </Link>
       <nav
