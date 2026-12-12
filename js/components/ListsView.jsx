@@ -7,6 +7,7 @@ import { formatDate, shareViaWhatsApp } from "../utils.js";
 import { loadPendingChecks, reconcilePendingChecks } from "../pendingChecks.js";
 import { useT } from "../i18n.js";
 import { trackEvent } from "../analytics.js";
+import Icon, { CategoryIcon } from "./Icon.jsx";
 
 function WhatsAppIcon() {
   return (
@@ -117,7 +118,7 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
   return (
     <div>
       <div className="header">
-        <span style={{ fontSize: "1.4rem" }}>🛒</span>
+        <Icon name="cart" size="1.5rem" />
         <div className="header-room-info">
           <h1>{session.roomName || "GroceryPair"}</h1>
           <span className="room-code-tag">{session.roomId}</span>
@@ -152,7 +153,7 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
           const itemCount = (list.items || []).length;
           return (
             <div key={list.id} className="list-card" onClick={() => openList(list)}>
-              <span className="list-icon">📋</span>
+              <span className="list-icon"><Icon name="list" size="1em" /></span>
               <div className="list-info">
                 <div className="list-name">
                   {list.name}
@@ -174,9 +175,9 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
                 }}
                 onPointerDown={e => e.stopPropagation()}
               >
-                ✕
+                <Icon name="x" size="1.1em" />
               </button>
-              <span className="list-arrow">→</span>
+              <span className="list-arrow"><Icon name="forward" size="1em" /></span>
             </div>
           );
         })}
@@ -185,7 +186,7 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
 
         {!loading && !error && active.length === 0 && (
           <div className="empty-state">
-            <div className="icon">📋</div>
+            <div className="icon"><Icon name="list" size="1em" /></div>
             <p>{t("noLists")}</p>
           </div>
         )}
@@ -208,10 +209,10 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
             }}
             style={{ flex: 1 }}
           >
-            📂 {t("listHistory")}{archived.length > 0 ? ` (${archived.length})` : ""}
+            <Icon name="folder" size="1.1em" /> {t("listHistory")}{archived.length > 0 ? ` (${archived.length})` : ""}
           </button>
-          <button className="btn btn-gray" onClick={onLeave} title={t("leaveRoom")}>
-            🚪
+          <button className="btn btn-gray" onClick={onLeave} title={t("leaveRoom")} aria-label={t("leaveRoom")}>
+            <Icon name="exit" size="1.1em" className="icon-flip-rtl" />
           </button>
         </div>
 

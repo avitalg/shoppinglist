@@ -12,6 +12,7 @@ import {
   codeShape, createFailureReason, describeThrown, normalizeRoomCode, roomCodeProblem,
 } from "../roomFailures.js";
 import { SiteFooter, SiteHeader, usePageMeta } from "./InfoPage.jsx";
+import Icon, { CategoryIcon } from "./Icon.jsx";
 
 const PREVIEW_CATEGORIES = ["produce", "meat", "dairy"];
 
@@ -53,7 +54,7 @@ function StartPanel({
       {lastRoom && (
         <div className="quick-rejoin-card">
           <div className="quick-rejoin-header">
-            <span className="quick-rejoin-icon">👋</span>
+            <span className="quick-rejoin-icon"><Icon name="users" size="1em" /></span>
             <div>
               <div className="quick-rejoin-title">{t("welcomeBack")}</div>
               <div className="quick-rejoin-room">{lastRoom.roomName}</div>
@@ -131,15 +132,15 @@ function ListPreview() {
       <div className="home-phone">
         <div className="list-detail home-phone-demo">
           <div className="header">
-            <span className="back-btn">←</span>
+            <span className="back-btn"><Icon name="back" size="1.4rem" /></span>
             <h1 className="editable">
               {t("homePreviewTitle")}
-              <span className="rename-hint">✏️</span>
+              <span className="rename-hint"><Icon name="pencil" size="0.9em" /></span>
             </h1>
             <span className="btn btn-gray btn-sm">{t("clearChecked")}</span>
-            <span className="btn btn-gray btn-sm">↗</span>
-            <span className="btn btn-gray btn-sm">📦</span>
-            <span className="btn btn-gray btn-sm">🗑</span>
+            <span className="btn btn-gray btn-sm"><Icon name="share" size="1.1em" /></span>
+            <span className="btn btn-gray btn-sm"><Icon name="archive" size="1.1em" /></span>
+            <span className="btn btn-gray btn-sm"><Icon name="trash" size="1.1em" /></span>
           </div>
 
           <div className="body">
@@ -155,10 +156,10 @@ function ListPreview() {
                     className="category-header"
                     style={{ "--cat-color": `var(${category.color})` }}
                   >
-                    <span className="category-icon">{category.icon}</span>
+                    <span className="category-icon"><CategoryIcon category={category} size="1.1em" /></span>
                     <span className="category-label">{catLabel}</span>
                     <span className="category-count">{t("leftCount", group.left)}</span>
-                    <span className="category-chevron">⌄</span>
+                    <span className="category-chevron"><Icon name="chevronDown" size="1em" /></span>
                   </div>
                   <div className="category-items">
                     {group.items.map(item => (
@@ -169,10 +170,10 @@ function ListPreview() {
                             {t(item.key)}
                           </div>
                           {item.noteKey && (
-                            <div className="item-note">📝 {t(item.noteKey)}</div>
+                            <div className="item-note"><Icon name="note" size="0.9em" /> {t(item.noteKey)}</div>
                           )}
                         </div>
-                        <span className="item-delete">✕</span>
+                        <span className="item-delete"><Icon name="x" size="1.1em" /></span>
                       </div>
                     ))}
                   </div>
@@ -184,7 +185,7 @@ function ListPreview() {
           <div className="add-bar">
             <div className="add-bar-row">
               <div className="home-phone-input">{t("addItemPlaceholder")}</div>
-              <span className="btn btn-green">+</span>
+              <span className="btn btn-green"><Icon name="plus" size="1.2em" strokeWidth={2.5} /></span>
             </div>
 
             <div className="category-picker-row">
@@ -192,7 +193,7 @@ function ListPreview() {
               <div className="category-pills">
                 {CATEGORIES.filter(cat => PREVIEW_CATEGORIES.includes(cat.id)).map(cat => (
                   <span key={cat.id} className="category-pill">
-                    {cat.icon}{" "}
+                    <CategoryIcon category={cat} size="1em" />{" "}
                     {lang === "en" ? (cat.labelEn || cat.label) : cat.label}
                   </span>
                 ))}
@@ -387,7 +388,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
           <h2 id="home-features-title">{t("aboutFeaturesTitle")}</h2>
           <ul className="home-feature-grid">
             <li>
-              <span className="home-feature-icon" aria-hidden="true">🛒</span>
+              <span className="home-feature-icon" aria-hidden="true"><Icon name="cart" size="1.4em" /></span>
               <span className="home-feature-text">
                 <Link to={blogPostPath(SHARED_LIST_SLUG, hebrewHome ? "he" : "en")}>
                   {t("homeFeatureSync")}
@@ -395,11 +396,11 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
               </span>
             </li>
             <li>
-              <span className="home-feature-icon" aria-hidden="true">🥦</span>
+              <span className="home-feature-icon" aria-hidden="true"><Icon name="produce" size="1.4em" /></span>
               <span className="home-feature-text">{t("homeFeatureCategories")}</span>
             </li>
             <li>
-              <span className="home-feature-icon" aria-hidden="true">📴</span>
+              <span className="home-feature-icon" aria-hidden="true"><Icon name="offline" size="1.4em" /></span>
               <span className="home-feature-text">{t("homeFeatureOffline")}</span>
             </li>
           </ul>
