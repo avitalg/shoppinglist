@@ -27,6 +27,389 @@ import { SITE, blogIndexPath, blogPostPath, stripRichText } from "./seoPages.js"
 /** @type {BlogPost[]} */
 export const BLOG_POSTS = [
   {
+    slug: "christmas-shopping-list",
+    path: "/blog/christmas-shopping-list",
+    date: "2026-12-12",
+    en: {
+      title: "Christmas Shopping List: 3 Ideas That Work | GroceryPair",
+      description:
+        "A Christmas shopping list that works: plan the meals first, buy in three waves by shelf life, and share one live list so nobody buys the pudding twice.",
+      h1: "Christmas Shopping List: 3 Ideas Worth Using This December",
+      lead:
+        "A Christmas shopping list fails in three familiar ways. You buy for the feast and forget breakfast. You buy cream two weeks early. Two people buy the pudding. These three ideas fix that: write the meals first, split the shop by how long the food keeps, and keep one [shared shopping list](/blog/shared-shopping-list) the whole household can check off.",
+      publishedLabel: "Published December 12, 2026",
+      sections: [
+        {
+          h2: "The 3 best Christmas shopping list ideas",
+          id: "ideas",
+          paragraphs: [
+            "These three kept showing up in this year's Christmas food guides, and each one stops a specific kind of waste: the meal you forgot to plan, the food that spoils, and the thing you buy twice. Do them in this order. The shared list works once the meals are written down.",
+          ],
+          table: {
+            headers: ["Idea", "What it fixes", "When"],
+            rows: [
+              ["Write the meals before the list", "A cart of festive food and no milk, bread, or plan for December 26", "Before any Christmas shop"],
+              ["Split the list into three shops", "Cream that spoils, and a freezer with no room", "Cupboard now, sturdy food about a week out, fresh food 2–3 days out"],
+              ["Share one list and check it off", "Two people buying the same cranberry sauce", "Every shop, from the first item"],
+            ],
+          },
+        },
+        {
+          h2: "1. Write the meals before the list",
+          id: "meals",
+          paragraphs: [
+            "Start with the occasions, not the aisles. Write who is eating, which meal, and what you are cooking. A cart full of festive food can still leave you with nothing simple for breakfast on the 26th. Christmas food planners this year open the same way: fix the meals, then turn each dish into ingredients.",
+            "Ask guests what they eat, and what they are bringing, before the first shop. Read the full ingredient list on shared dishes, and keep the packet until the meal is over so someone can check an allergen. Choose a fallback main and a fallback dessert now: a smaller roast, a pie, or a pudding from ordinary supermarket ingredients.",
+          ],
+          items: [
+            "Dinner the night before Christmas",
+            "Christmas morning breakfast",
+            "Christmas dinner: one main, a few sides, one dessert",
+            "December 26, including leftovers you will actually eat",
+            "Snacks and drinks for guests",
+            "Ordinary meals in between: milk, bread, and lunch",
+          ],
+          after: [
+            "Then check the cupboard, fridge, and freezer, and list only the gap. Utah State University Extension describes a useful version of this as reverse meal planning: start from what you already have and what is on offer, then buy what is missing. Another box of stuffing you already own is an extra, even on sale.",
+            "Count children in the headcount. Give each shared dish one job. If the night before already includes a cheese board, December 26 does not need a second one.",
+          ],
+        },
+        {
+          h2: "2. Split one list into three shops",
+          id: "three-shops",
+          paragraphs: [
+            "Sort every ingredient by how it is stored. Shelf-stable food can wait in a cupboard. Frozen food can wait if there is freezer space and a thaw plan. Chilled food belongs on the list only when its use-by date still covers the day you will serve it. A use-by date is about safety. A best-before date is about quality. If the packet disagrees with the calendar below, follow the packet.",
+            "Christmas Day 2026 falls on Friday, December 25. In mid-December, the three shops land on these days.",
+          ],
+          table: {
+            headers: ["Shop", "When in 2026", "What belongs"],
+            rows: [
+              ["Cupboard and freezer", "This weekend, December 12–13, if it is still undone", "Drinks, snacks, baking, tins, gravy, stuffing, chocolate, and anything you will freeze"],
+              ["Food that keeps about a week", "Around December 18", "Potatoes and other roots, sprouts, a whole cauliflower, butter, hard cheese"],
+              ["Short-life food", "December 22 or 23", "Cream, soft cheese, salad, herbs, fresh bread, and fresh poultry you will not freeze"],
+            ],
+          },
+          after: [
+            "Typical keep times, when the packet is silent: potatoes about two weeks somewhere cool, dark, and dry; Brussels sprouts about a week; a wrapped whole cauliflower up to about 10 days; broccoli about three to five days in the fridge. Fresh poultry and shellfish go in the last shop unless you freeze them and follow the thaw instructions on the label.",
+            "Empty a shelf in the freezer before the first shop. Read the cooking instructions for the whole menu together, and choose one or two dishes that skip the oven so three temperatures are not competing at lunch. Compare the unit price, then buy the pack your meals will finish. A bigger box costs less per kilo when you will eat it. Keep the fridge at 5°C (40°F) or below, and follow the storage line on the label.",
+          ],
+        },
+        {
+          h2: "Shop 1: cupboard, drinks, and the freezer",
+          id: "shop-1",
+          paragraphs: [
+            "Copy the lines you will actually cook. This shop spreads the cost and the carrying. Check the best-before date before it goes in the basket.",
+          ],
+          items: [
+            "Soft drinks, mixers, tea, and coffee",
+            "Crisps, nuts, and chocolate",
+            "Stock, gravy, and stuffing",
+            "Flour, sugar, and the spices that dish uses",
+            "Cranberry sauce, or another condiment that is on the menu",
+            "A pudding or mince pies whose best-before covers Christmas",
+            "Foil and baking paper",
+            "Frozen vegetables and a frozen dessert",
+            "Meat or a centerpiece you will freeze, with the thaw plan written on the list",
+            "Bread or rolls you will freeze",
+          ],
+        },
+        {
+          h2: "Shop 2: food that keeps about a week",
+          id: "shop-2",
+          paragraphs: [
+            "Buy this about a week before Christmas Day. It is the food that still looks good on the 25th. Leave the delicate greens for shop 3.",
+          ],
+          items: [
+            "Potatoes",
+            "Carrots, parsnips, or other root vegetables",
+            "Onions and garlic",
+            "Brussels sprouts",
+            "A whole cauliflower, if it is on the menu",
+            "Butter",
+            "A hard cheese",
+            "Eggs, if the use-by date still covers the meal",
+          ],
+        },
+        {
+          h2: "Shop 3: the short-life shop",
+          id: "shop-3",
+          paragraphs: [
+            "Keep this list short. You are buying food that will not wait, plus anything you could not store earlier. On Christmas Eve, add only a true last item: ice, a garnish, or bread you want baked that day.",
+          ],
+          items: [
+            "Cream, milk, and soft cheese",
+            "Salad leaves and fresh herbs",
+            "Broccoli or other greens that wilt within a few days",
+            "Fresh bread, if you did not freeze any",
+            "A fresh turkey or joint, if you are not cooking from frozen",
+            "Fruit for the table",
+            "Ice",
+            "Any chilled item whose use-by date must include December 25",
+          ],
+        },
+        {
+          h2: "3. Share one list and check it off in the store",
+          id: "share",
+          paragraphs: [
+            "Christmas week is when two people shop on different days. One does the cupboard run. The other grabs the fresh shop after work. A list on the fridge, or a message that scrolled away, is how the house ends up with two jars of cranberry sauce and no cream.",
+            "Put the three shops in one shared shopping space. GroceryPair is free and needs no sign-up. You create a space, share a short code, and everyone sees the same lists update as items are checked off. Keep your normal weekly list in that space so milk and bread stay visible next to the feast. The [weekly grocery list](/blog/weekly-grocery-list) is a clean baseline for those in-between days.",
+            "If the store is out of the centerpiece, change the dish and edit the list to match. Buy what the new dish needs. Write quantities: \"double cream, 300 ml\" is a list item. \"Cream\" is a guess. For the two-adult version of this, see [how to share a grocery list with your partner](/blog/share-grocery-list-with-partner).",
+          ],
+          items: [
+            "Create a shopping space and send the code by text or WhatsApp.",
+            "Add three lists in that space: cupboard, week-of, and fresh. Keep the weekly list there too.",
+            "Write a quantity and the meal on each item.",
+            "Check items off in the store so the next shopper sees what is already bought.",
+          ],
+          links: [
+            { href: "/", label: "Create your free shared shopping list →" },
+          ],
+        },
+        {
+          h2: "What to leave off the list",
+          id: "skip",
+          paragraphs: [
+            "A Christmas list gets expensive when it tries to cover every tradition on the shelf. Set a spending number before you look at loyalty prices. A discounted extra dessert is still an extra dessert.",
+            "Utah State University Extension suggests shopping from the list, comparing unit prices, and staying out of the store when you are hungry, angry, lonely, or tired. The list holds when you follow it. Our [grocery shopping tips](/blog/grocery-shopping-tips) cover the weekly version of the same habit.",
+          ],
+          items: [
+            "A second dessert when a guest is already bringing one",
+            "A second cheese board if the night before already has one",
+            "A multibuy of snacks with no guest and no meal attached",
+            "A second centerpiece bought just in case. Write one fallback dish on the list instead",
+          ],
+        },
+        {
+          h2: "Christmas shopping list questions",
+          id: "faq",
+          faqs: [
+            {
+              q: "When should I start a Christmas shopping list?",
+              a: "Before the first festive shop. Write the meals, check what you already own, then buy long-life food from late November. In mid-December 2026, do the cupboard and freezer shop this weekend, the sturdy-fresh shop around December 18, and the short-life shop on December 22 or 23. The date on the packet wins if it disagrees.",
+            },
+            {
+              q: "What is the difference between a use-by date and a best-before date?",
+              a: "A use-by date is about safety. The food should be used by that day, and the date has to cover the meal. A best-before date is about quality. Cupboard goods with a best-before after Christmas can be bought early. Chilled food with a short use-by date waits for the last shop.",
+            },
+            {
+              q: "How do I stop two people buying the same Christmas food?",
+              a: "Use one shared list and check items off in the store. When the first person marks the cranberry sauce as bought, the second person sees it before they reach that aisle. A message thread loses the list as soon as the chat moves on.",
+            },
+            {
+              q: "Should the Christmas list replace my weekly grocery list?",
+              a: "Keep both. The weekly list covers milk, bread, and ordinary lunches. The Christmas lists cover the meals you added on top. Start from the [weekly grocery list](/blog/weekly-grocery-list) and put the festive items beside it.",
+            },
+            {
+              q: "How much Christmas food should I buy?",
+              a: "Buy what those meals need for the number of people eating them. Compare the unit price, then skip a bigger pack you will not finish. Ask guests what they are bringing before you add a second pudding. Pick one fallback dish instead of a second centerpiece.",
+            },
+          ],
+        },
+        {
+          h2: "One list for the whole holiday",
+          id: "close",
+          paragraphs: [
+            "The menu can stay rough. The list should be specific: the meals, three short shops, and one place the household can see what is already in the cart. Set that up before the next trip.",
+          ],
+          links: [
+            { href: "/", label: "Create a free shared shopping list →" },
+            { href: "/faq", label: "More questions? Read the GroceryPair FAQ." },
+          ],
+        },
+      ],
+      cta: "Create a free shared shopping list",
+    },
+    he: {
+      title: "רשימת קניות לחג המולד: 3 רעיונות שעובדים | GroceryPair",
+      description:
+        "רשימת קניות לחג המולד שעובדת: קודם הארוחות, אחר כך שלוש קניות לפי חיי מדף, ורשימה חיה אחת כדי שאף אחד לא יקנה את הפודינג פעמיים.",
+      h1: "רשימת קניות לחג המולד: 3 רעיונות שכדאי להשתמש בהם בדצמבר",
+      lead:
+        "רשימת קניות לחג המולד נשברת בשלוש דרכים מוכרות. קונים לחגיגה ושוכחים ארוחת בוקר. קונים שמנת שבועיים מוקדם מדי. שני אנשים קונים את אותו פודינג. שלושת הרעיונות האלה פותרים את זה: קודם כותבים את הארוחות, מחלקים את הקניות לפי כמה זמן האוכל נשמר, ושומרים [רשימת קניות משותפת](/blog/shared-shopping-list) אחת שכל הבית יכול לסמן.",
+      publishedLabel: "פורסם ב־12 בדצמבר 2026",
+      sections: [
+        {
+          h2: "3 הרעיונות הכי טובים לרשימת קניות לחג המולד",
+          id: "ideas",
+          paragraphs: [
+            "שלושת הרעיונות האלה חזרו במדריכי האוכל לחג של השנה, וכל אחד עוצר בזבוז מסוים: ארוחה שלא תוכננה, אוכל שמתקלקל, ומוצר שנקנה פעמיים. עושים אותם בסדר הזה. הרשימה המשותפת עובדת אחרי שהארוחות כתובות.",
+          ],
+          table: {
+            headers: ["רעיון", "מה זה פותר", "מתי"],
+            rows: [
+              ["כותבים את הארוחות לפני הרשימה", "עגלה מלאה באוכל חגיגי, בלי חלב, לחם או תוכנית ל־26 בדצמבר", "לפני כל קניית חג"],
+              ["מחלקים את הרשימה לשלוש קניות", "שמנת שהתקלקלה, ומקפיא בלי מקום", "מזווה עכשיו, אוכל יציב כשבוע לפני, טרי יומיים–שלושה לפני"],
+              ["רשימה אחת עם סימון בסופר", "שני אנשים קונים את אותו רוטב חמוציות", "בכל קנייה, מהפריט הראשון"],
+            ],
+          },
+        },
+        {
+          h2: "1. קודם כותבים את הארוחות",
+          id: "meals",
+          paragraphs: [
+            "מתחילים מהאירועים, לא מהמחלקות בסופר. רושמים מי אוכל, איזו ארוחה, ומה מבשלים. עגלה מלאה באוכל חגיגי עדיין יכולה להשאיר אתכם בלי ארוחת בוקר פשוטה ב־26. מתכנני אוכל לחג השנה פותחים אותו דבר: קודם קובעים ארוחות, אחר כך הופכים כל מנה למרכיבים.",
+            "שואלים את האורחים מה הם אוכלים ומה הם מביאים, לפני הקנייה הראשונה. קוראים את רשימת הרכיבים המלאה במנות המשותפות, ושומרים את האריזה עד סוף הארוחה כדי שאפשר יהיה לבדוק אלרגן. בוחרים עכשיו מנה עיקרית חלופית וקינוח חלופי: צלי קטן יותר, פשטידה, או פודינג ממוצרים רגילים של הסופר.",
+          ],
+          items: [
+            "ארוחת ערב בלילה שלפני החג",
+            "ארוחת בוקר בבוקר חג המולד",
+            "ארוחת החג: מנה עיקרית אחת, כמה תוספות, קינוח אחד",
+            "26 בדצמבר, כולל שאריות שבאמת תאכלו",
+            "חטיפים ושתייה לאורחים",
+            "ארוחות רגילות באמצע: חלב, לחם וצהריים",
+          ],
+          after: [
+            "אחר כך בודקים מזווה, מקרר ומקפיא, ורושמים רק את מה שחסר. שירות ההדרכה של אוניברסיטת יוטה סטייט קורא לגרסה מועילה של זה תכנון ארוחות הפוך: מתחילים ממה שכבר יש וממה שמבצע, וקונים את הפער. עוד קופסת מילוי שכבר יש בבית היא תוספת, גם כשהיא במבצע.",
+            "סופרים גם ילדים. לכל מנה משותפת תפקיד אחד. אם בלילה שלפני כבר יש מגש גבינות, ב־26 בדצמבר לא צריך עוד אחד.",
+          ],
+        },
+        {
+          h2: "2. רשימה אחת, שלוש קניות",
+          id: "three-shops",
+          paragraphs: [
+            "ממיינים כל מרכיב לפי איך שומרים אותו. מזון יבש יכול לחכות במזווה. מזון קפוא יכול לחכות אם יש מקום במקפיא ותוכנית הפשרה. מזון מקורר עולה לרשימה רק כשתאריך התפוגה עדיין מכסה את יום ההגשה. תאריך תפוגה עוסק בבטיחות. תאריך \"עדיף לפני\" עוסק באיכות. אם האריזה לא מסכימה עם היומן למטה, הולכים לפי האריזה.",
+            "חג המולד 2026 יוצא ביום שישי, 25 בדצמבר. באמצע דצמבר שלוש הקניות נופלות על הימים האלה.",
+          ],
+          table: {
+            headers: ["קנייה", "מתי ב־2026", "מה נכנס"],
+            rows: [
+              ["מזווה ומקפיא", "הסוף־שבוע הזה, 12–13 בדצמבר, אם עוד לא קניתם", "שתייה, חטיפים, אפייה, שימורים, רוטב, מילוי, שוקולד, וכל מה שתקפיאו"],
+              ["אוכל שנשמר כשבוע", "בסביבות 18 בדצמבר", "תפוחי אדמה וירקות שורש, נבטי כרוב, כרובית שלמה, חמאה, גבינה קשה"],
+              ["מזון קצר־חיי מדף", "22 או 23 בדצמבר", "שמנת, גבינה רכה, סלט, עשבי תיבול, לחם טרי, ועוף טרי שלא תקפיאו"],
+            ],
+          },
+          after: [
+            "זמני שמירה אופייניים, כשהאריזה שותקת: תפוחי אדמה כשבועיים במקום קריר, חשוך ויבש; נבטי כרוב כשבוע; כרובית שלמה עטופה עד כ־10 ימים; ברוקולי כשלושה עד חמישה ימים במקרר. עוף טרי ופירות ים נכנסים לקנייה האחרונה, אלא אם מקפיאים ועוקבים אחרי הוראות ההפשרה על התווית.",
+            "מפנים מדף במקפיא לפני הקנייה הראשונה. קוראים את הוראות הבישול של כל התפריט יחד, ובוחרים מנה או שתיים בלי תנור כדי ששלוש טמפרטורות לא יתחרו בצהריים. משווים מחיר ליחידה, וקונים את האריזה שהארוחות יגמרו. קופסה גדולה זולה יותר לקילו כשאוכלים אותה. שומרים את המקרר על 5°C (40°F) או פחות, והולכים לפי שורת האחסון על התווית.",
+          ],
+        },
+        {
+          h2: "קנייה 1: מזווה, שתייה ומקפיא",
+          id: "shop-1",
+          paragraphs: [
+            "מעתיקים את השורות שבאמת תבשלו. הקנייה הזו מפזרת את העלות ואת הסחיבה. בודקים את תאריך \"עדיף לפני\" לפני שהמוצר נכנס לסל.",
+          ],
+          items: [
+            "שתייה קלה, תוספות למשקאות, תה וקפה",
+            "חטיפים, אגוזים ושוקולד",
+            "ציר, רוטב ומילוי",
+            "קמח, סוכר והתבלינים שהמנה באמת צריכה",
+            "רוטב חמוציות, או רוטב אחר שמופיע בתפריט",
+            "פודינג או מינס פאי שתאריך \"עדיף לפני\" שלו מכסה את החג",
+            "נייר כסף ונייר אפייה",
+            "ירקות קפואים וקינוח קפוא",
+            "בשר או מנה עיקרית שתקפיאו, עם תוכנית הפשרה כתובה על הרשימה",
+            "לחם או לחמניות שתקפיאו",
+          ],
+        },
+        {
+          h2: "קנייה 2: אוכל שנשמר בערך שבוע",
+          id: "shop-2",
+          paragraphs: [
+            "קונים את זה בערך שבוע לפני החג. זה האוכל שעדיין נראה טוב ב־25. את הירוקים העדינים משאירים לקנייה 3.",
+          ],
+          items: [
+            "תפוחי אדמה",
+            "גזר, פסטירנה או ירקות שורש אחרים",
+            "בצל ושום",
+            "נבטי כרוב",
+            "כרובית שלמה, אם היא בתפריט",
+            "חמאה",
+            "גבינה קשה",
+            "ביצים, אם תאריך התפוגה עדיין מכסה את הארוחה",
+          ],
+        },
+        {
+          h2: "קנייה 3: מה שחייב להיקנות בסוף",
+          id: "shop-3",
+          paragraphs: [
+            "משאירים את הרשימה הזו קצרה. קונים אוכל שלא מחכה, וכל מה שלא היה אפשר לאחסן קודם. בערב החג מוסיפים רק פריט אחרון אמיתי: קרח, קישוט, או לחם שרוצים טרי מאותו יום.",
+          ],
+          items: [
+            "שמנת, חלב וגבינה רכה",
+            "עלי סלט ועשבי תיבול טריים",
+            "ברוקולי או ירק עלים שמתייבש תוך ימים",
+            "לחם טרי, אם לא הקפאתם",
+            "הודו או נתח טרי, אם לא מבשלים מקפוא",
+            "פרי לשולחן",
+            "קרח",
+            "כל מוצר מקורר שתאריך התפוגה שלו חייב לכלול את 25 בדצמבר",
+          ],
+        },
+        {
+          h2: "3. רשימה משותפת אחת, עם סימון בסופר",
+          id: "share",
+          paragraphs: [
+            "שבוע החג הוא השבוע שבו שני אנשים קונים בימים שונים. אחד עושה את קניית המזווה. השני תופס את הקנייה הטרייה אחרי העבודה. רשימה על המקרר, או הודעה שגלשה למעלה, היא הדרך להגיע הביתה עם שני צנצנות רוטב חמוציות ובלי שמנת.",
+            "שמים את שלוש הקניות בחלל קניות משותף אחד. GroceryPair חינמית ובלי הרשמה. יוצרים חלל, שולחים קוד קצר, וכולם רואים את אותן רשימות מתעדכנות כשמסמנים פריטים. משאירים באותו חלל גם את הרשימה השבועית הרגילה, כדי שחלב ולחם יישארו גלויים ליד החגיגה. [רשימת הקניות השבועית](/blog/weekly-grocery-list) היא בסיס נקי לימים שבין האירועים.",
+            "אם המנה העיקרית אזלה בסופר, משנים את המנה ומעדכנים את הרשימה. קונים את מה שהמנה החדשה צריכה. רושמים כמויות: \"שמנת מתוקה, 300 מ״ל\" הוא פריט ברשימה. \"שמנת\" היא ניחוש. לגרסה של שני מבוגרים, ראו [איך לשתף רשימת קניות עם בן או בת הזוג](/blog/share-grocery-list-with-partner).",
+          ],
+          items: [
+            "יוצרים חלל קניות ושולחים את הקוד בוואטסאפ או בהודעה.",
+            "מוסיפים שלוש רשימות באותו חלל: מזווה, שבוע החג, וטרי. משאירים שם גם את הרשימה השבועית.",
+            "רושמים כמות ואת שם הארוחה על כל פריט.",
+            "מסמנים בסופר, כדי שהקונה הבא יראה מה כבר נקנה.",
+          ],
+          links: [
+            { href: "/", label: "צרו רשימת קניות משותפת בחינם ←" },
+          ],
+        },
+        {
+          h2: "מה להשאיר מחוץ לרשימה",
+          id: "skip",
+          paragraphs: [
+            "רשימת חג מתייקרת כשהיא מנסה לכסות כל מסורת על המדף. קובעים סכום לפני שמסתכלים על מחירי מועדון. קינוח נוסף בהנחה הוא עדיין קינוח נוסף.",
+            "שירות ההדרכה של אוניברסיטת יוטה סטייט מציע לקנות לפי הרשימה, להשוות מחיר ליחידה, ולהישאר מחוץ לסופר כשרעבים, כועסים, בודדים או עייפים. הרשימה מחזיקה כשעוקבים אחריה. ב[טיפים לקניות בסופר](/blog/grocery-shopping-tips) יש את הגרסה השבועית של אותו הרגל.",
+          ],
+          items: [
+            "קינוח שני כשאורח כבר מביא אחד",
+            "מגש גבינות שני אם בלילה שלפני כבר יש אחד",
+            "מבצע כמות על חטיפים בלי אורח ובלי ארוחה",
+            "מנה עיקרית שנייה ליתר ביטחון. רושמים במקום זה מנה חלופית אחת",
+          ],
+        },
+        {
+          h2: "שאלות על רשימת קניות לחג המולד",
+          id: "faq",
+          faqs: [
+            {
+              q: "מתי מתחילים רשימת קניות לחג המולד?",
+              a: "לפני הקנייה החגיגית הראשונה. כותבים את הארוחות, בודקים מה כבר יש, ואז קונים מזון ארוך־טווח מסוף נובמבר. באמצע דצמבר 2026: קניית מזווה ומקפיא בסוף־השבוע הזה, אוכל יציב בסביבות 18 בדצמבר, ומזון קצר־חיי מדף ב־22 או 23 בדצמבר. התאריך על האריזה מנצח אם הוא לא מסכים.",
+            },
+            {
+              q: "מה ההבדל בין תאריך תפוגה לתאריך עדיף לפני?",
+              a: "תאריך תפוגה עוסק בבטיחות. צריך להשתמש באוכל עד היום הזה, והתאריך חייב לכסות את הארוחה. תאריך \"עדיף לפני\" עוסק באיכות. מוצרי מזווה עם \"עדיף לפני\" אחרי החג אפשר לקנות מוקדם. מזון מקורר עם תפוגה קצרה מחכה לקנייה האחרונה.",
+            },
+            {
+              q: "איך מונעים משני אנשים לקנות את אותו אוכל חג?",
+              a: "משתמשים ברשימה משותפת אחת ומסמנים בסופר. כשהראשון מסמן שרוטב החמוציות נקנה, השני רואה את זה לפני שהוא מגיע למדף. שרשור הודעות מאבד את הרשימה ברגע שהשיחה ממשיכה.",
+            },
+            {
+              q: "האם רשימת החג מחליפה את רשימת הקניות השבועית?",
+              a: "שומרים את שתיהן. הרשימה השבועית מכסה חלב, לחם וצהריים רגילים. רשימות החג מכסות את הארוחות שהוספתם. מתחילים מ[רשימת הקניות השבועית](/blog/weekly-grocery-list) ושמים לידה את פריטי החג.",
+            },
+            {
+              q: "כמה אוכל לחג כדאי לקנות?",
+              a: "קונים את מה שהארוחות האלה צריכות למספר האנשים שאוכלים אותן. משווים מחיר ליחידה, ומדלגים על אריזה גדולה שלא תגמרו. שואלים אורחים מה הם מביאים לפני שמוסיפים פודינג שני. בוחרים מנה חלופית אחת במקום מנה עיקרית שנייה.",
+            },
+          ],
+        },
+        {
+          h2: "רשימה אחת לכל החג",
+          id: "close",
+          paragraphs: [
+            "התפריט יכול להישאר גס. הרשימה צריכה להיות מדויקת: הארוחות, שלוש קניות קצרות, ומקום אחד שבו הבית רואה מה כבר בעגלה. מקימים את זה לפני הסיבוב הבא.",
+          ],
+          links: [
+            { href: "/", label: "צרו רשימת קניות משותפת בחינם ←" },
+            { href: "/faq", label: "עוד שאלות? בשאלות הנפוצות של GroceryPair." },
+          ],
+        },
+      ],
+      cta: "צרו רשימת קניות משותפת בחינם",
+    },
+  },
+  {
     slug: "shared-shopping-list",
     path: "/blog/shared-shopping-list",
     date: "2026-10-25",
@@ -60,7 +443,7 @@ export const BLOG_POSTS = [
             "Couples. Two people, two schedules, one fridge. A shared list ends the \"I thought you were buying it\" conversation. See our guide to [sharing a grocery list with your partner](/blog/share-grocery-list-with-partner) in real time.",
             "Families. Kids finish the cereal and nobody writes it down. With a shared list, anyone in the house can add an item the moment it runs out. Read how [families share one grocery list](/blog/shared-grocery-list-for-families).",
             "Roommates. A shared list shows what the apartment needs (toilet paper, dish soap, coffee) and who already bought it. That makes splitting costs fairer.",
-            "Events and gatherings. Hosting a birthday, a holiday dinner or a weekend trip? One list for everyone bringing food stops you from ending up with four bags of chips and no drinks.",
+            "Events and gatherings. Hosting a birthday, a holiday dinner or a weekend trip? One list for everyone bringing food stops you from ending up with four bags of chips and no drinks. For Christmas, start with a [Christmas shopping list](/blog/christmas-shopping-list).",
           ],
         },
         {
@@ -189,7 +572,7 @@ export const BLOG_POSTS = [
             "לזוגות. שני לוחות זמנים ומקרר אחד. רשימה משותפת מסיימת את ה\"חשבתי שאתה קונה\". קראו [איך לשתף רשימת קניות עם בן/בת הזוג](/blog/share-grocery-list-with-partner) בזמן אמת.",
             "למשפחות. הילדים גמרו את הקורנפלקס ואף אחד לא רשם. עם רשימה משותפת כל אחד בבית מוסיף פריט ברגע שהוא נגמר. קראו [איך משפחות משתפות רשימת קניות אחת](/blog/shared-grocery-list-for-families).",
             "לשותפים לדירה. רואים מה הדירה צריכה (נייר טואלט, סבון כלים, קפה) ומי כבר קנה. ככה גם קל יותר לחלק את ההוצאות בהגינות.",
-            "לשבת, חגים ואירועים. ארוחת שישי אצל ההורים, סדר פסח או טיול סוף שבוע? רשימה אחת לכל מי שמביא אוכל, ולא מגיעים עם ארבע שקיות במבה ובלי שתייה.",
+            "לשבת, חגים ואירועים. ארוחת שישי אצל ההורים, סדר פסח או טיול סוף שבוע? רשימה אחת לכל מי שמביא אוכל, ולא מגיעים עם ארבע שקיות במבה ובלי שתייה. לחג המולד, התחילו מ[רשימת קניות לחג המולד](/blog/christmas-shopping-list).",
           ],
         },
         {

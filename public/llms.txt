@@ -12,6 +12,8 @@ GroceryPair is a free web app. A short space code is the only access control. Sh
 - [FAQ](https://www.grocerypair.com/faq): Space codes, sharing, offline use, voice input, and how to get started.
 - [Blog](https://www.grocerypair.com/blog): Guides on shared grocery lists and shopping together.
 - [Hebrew blog](https://www.grocerypair.com/he/blog): Hebrew versions of the same guides.
+- [Christmas shopping list](https://www.grocerypair.com/blog/christmas-shopping-list): Three ideas for Christmas: plan the meals, shop in three waves by shelf life, and share one live list.
+- [Hebrew Christmas shopping list](https://www.grocerypair.com/he/blog/christmas-shopping-list): Hebrew version of the Christmas shopping list guide.
 - [Shared shopping list](https://www.grocerypair.com/blog/shared-shopping-list): The complete 2026 guide to one household list, synced in real time.
 - [Hebrew shared shopping list](https://www.grocerypair.com/he/blog/shared-shopping-list): Hebrew version of the shared shopping list guide.
 - [Grocery shopping tips](https://www.grocerypair.com/blog/grocery-shopping-tips): 15 ways to spend less on groceries in 2026, with a checklist.
