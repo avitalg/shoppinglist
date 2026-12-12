@@ -1,21 +1,13 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import {
   BrowserRouter, Routes, Route, Navigate, useNavigate, useParams, useLocation,
 } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { LS } from "./utils.js";
-import { syncRoomPendingChecks } from "./syncPendingChecks.js";
 import { LanguageContext, useT } from "./i18n.js";
 import { isHePath, localizedPath } from "./seoPages.js";
 import JoinScreen  from "./components/JoinScreen.jsx";
-import ListsView   from "./components/ListsView.jsx";
-import ListDetail  from "./components/ListDetail.jsx";
-import HistoryView from "./components/HistoryView.jsx";
-import AboutPage   from "./components/AboutPage.jsx";
-import FaqPage     from "./components/FaqPage.jsx";
-import PrivacyPage from "./components/PrivacyPage.jsx";
-import BlogIndexPage from "./components/BlogIndexPage.jsx";
-import BlogArticlePage from "./components/BlogArticlePage.jsx";
+
 import CookieBar, { CookieConsentContext, DoNotSellBar } from "./components/CookieBar.jsx";
 import {
   clearGoogleAnalyticsDisable,
@@ -28,6 +20,17 @@ import {
   setPrivacyRegime,
   trackEvent,
 } from "./analytics.js";
+
+// Everything except the landing page loads on demand so the first visit doesn't
+// download Firestore, the blog content, or screens it never opens.
+const ListsView          = lazy(() => import("./components/ListsView.jsx"));
+const ListDetail         = lazy(() => import("./components/ListDetail.jsx"));
+const HistoryView        = lazy(() => import("./components/HistoryView.jsx"));
+const AboutPage          = lazy(() => import("./components/AboutPage.jsx"));
+const FaqPage            = lazy(() => import("./components/FaqPage.jsx"));
+const PrivacyPage        = lazy(() => import("./components/PrivacyPage.jsx"));
+const BlogIndexPage      = lazy(() => import("./components/BlogIndexPage.jsx"));
+const BlogArticlePage    = lazy(() => import("./components/BlogArticlePage.jsx"));
 
 // ── Online status hook ────────────────────────────────────────────────────────
 
@@ -88,7 +91,9 @@ export default function App() {
     if (!session?.roomId) return;
     const flush = () => {
       if (document.visibilityState === "hidden") return;
-      if (navigator.onLine) void syncRoomPendingChecks(session.roomId);
+      if (navigator.onLine) {
+        import("./syncPendingChecks.js").then(m => m.syncRoomPendingChecks(session.roomId));
+      }
     };
     window.addEventListener("online", flush);
     document.addEventListener("visibilitychange", flush);
@@ -207,6 +212,7 @@ export default function App() {
               onClose={() => setCookieSettingsOpen(false)}
             />
           )}
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
           {/* Public: join / login */}
           <Route
@@ -319,10 +325,21 @@ export default function App() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to={session ? "/lists" : "/"} replace />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </CookieConsentContext.Provider>
     </LanguageContext.Provider>
   );
+}
+
+/**
+ * Shown while a route chunk loads. App screens get an empty phone-width column so
+ * the page doesn't reflow when the screen arrives; marketing pages render nothing.
+ */
+function RouteFallback() {
+  const { pathname } = useLocation();
+  const isAppScreen = pathname === "/lists" || pathname === "/history" || pathname.startsWith("/list/");
+  return isAppScreen ? <div className="lists-view" aria-busy="true" /> : null;
 }
 
 // ── Small inline wrappers to connect router navigation ────────────────────────

@@ -7,9 +7,9 @@
 
 :root {
   --green:   #22c55e;
-  --green-d: #16a34a;
-  --red:     #ef4444;
-  --gray:    #6b7280;
+  --green-d: #15803d; /* 5:1 on white — use for green text and white-on-green fills */
+  --red:     #dc2626; /* 4.8:1 on white */
+  --gray:    #5b6472; /* 5.4:1 on --light, 6:1 on white */
   --light:   #f3f4f6;
   --white:   #ffffff;
   --text:    #111827;
@@ -28,8 +28,11 @@ body {
   min-height: 100vh;
 }
 
-/* App screens stay a phone-width column. Marketing pages stay full-width. */
-#root:not(:has(.home-page)):not(:has(.info-page)):not(:has(.site-page)) {
+/* App screens stay a phone-width column. Marketing pages stay full-width.
+   Keyed on the app screens themselves (not "anything that isn't marketing") so the
+   still-empty #root before React renders is full width too — otherwise it jumps
+   from a 480px column to full width on load and counts as a layout shift. */
+#root:is(:has(.lists-view), :has(.history-view), :has(.list-detail), :has(.error-boundary)):not(:has(.home-page)):not(:has(.info-page)):not(:has(.site-page)) {
   max-width: 480px;
   margin: 0 auto;
   background: var(--white);
@@ -130,9 +133,9 @@ body {
 .btn:active   { opacity: 0.8; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.btn-green    { background: var(--green);  color: var(--white); }
+.btn-green    { background: var(--green-d); color: var(--white); }
 .btn-whatsapp {
-  background: #25d366;
+  background: #0e7a6b;
   color: var(--white);
   display: inline-flex;
   align-items: center;
@@ -141,7 +144,7 @@ body {
 }
 .btn-gray    { background: var(--border); color: var(--text); }
 .btn-red     { background: var(--red);    color: var(--white); }
-.btn-outline { background: none; border: 1.5px solid var(--green); color: var(--green); }
+.btn-outline { background: none; border: 1.5px solid var(--green-d); color: var(--green-d); }
 .btn-full    { width: 100%; }
 .btn-sm      { font-size: 0.75rem; padding: 4px 10px; }
 
@@ -177,7 +180,7 @@ input[type="text"]:focus {
 
 /* ── Header ────────────────────────────────────────────────────────────────── */
 .header {
-  background: var(--green);
+  background: var(--green-d);
   color: var(--white);
   padding: 16px 20px;
   display: flex;

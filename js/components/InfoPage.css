@@ -343,7 +343,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--green-d);
     color: var(--white);
     font-size: 0.85rem;
     font-weight: 700;
@@ -993,7 +993,7 @@
 }
 
 .site-footer-links span {
-  color: var(--border);
+  color: var(--gray);
 }
 
 .faq-list {
@@ -1134,7 +1134,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--green-d);
     color: var(--white);
     font-size: 0.85rem;
     font-weight: 700;
