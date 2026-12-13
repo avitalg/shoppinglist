@@ -7,6 +7,8 @@ export const CookieConsentContext = createContext({
   openSettings: () => {},
   regime: undefined,
   regionReady: false,
+  consent: null,
+  grantAnalytics: () => {},
 });
 
 export function useCookieConsent() {

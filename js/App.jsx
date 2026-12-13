@@ -29,6 +29,7 @@ const HistoryView        = lazy(() => import("./components/HistoryView.jsx"));
 const AboutPage          = lazy(() => import("./components/AboutPage.jsx"));
 const FaqPage            = lazy(() => import("./components/FaqPage.jsx"));
 const PrivacyPage        = lazy(() => import("./components/PrivacyPage.jsx"));
+const TermsPage          = lazy(() => import("./components/TermsPage.jsx"));
 const BlogIndexPage      = lazy(() => import("./components/BlogIndexPage.jsx"));
 const BlogArticlePage    = lazy(() => import("./components/BlogArticlePage.jsx"));
 
@@ -194,6 +195,8 @@ export default function App() {
         openSettings: () => setCookieSettingsOpen(true),
         regime: regionReady ? regime : undefined,
         regionReady,
+        consent,
+        grantAnalytics: handleCookieAccept,
       }}>
         <BrowserRouter>
           <CaptureNavigate navigateRef={navigateRef} />
@@ -257,6 +260,13 @@ export default function App() {
             path="/privacy"
             element={
               <PrivacyPage lang={lang} onLangChange={handleLangChange} session={session} />
+            }
+          />
+
+          <Route
+            path="/terms"
+            element={
+              <TermsPage lang={lang} onLangChange={handleLangChange} session={session} />
             }
           />
 

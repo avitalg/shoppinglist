@@ -28,4 +28,5 @@ GroceryPair is a free web app. A short space code is the only access control. Sh
 ## Optional
 
 - [Privacy policy](https://www.grocerypair.com/privacy): How shopping space data, cookies, and analytics are handled.
+- [Terms of use](https://www.grocerypair.com/terms): The terms for using GroceryPair, including how analytics cookies work.
 - [Sitemap](https://www.grocerypair.com/sitemap.xml): All public URLs.

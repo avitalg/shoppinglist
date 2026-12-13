@@ -11,6 +11,7 @@ import {
   codeShape, createFailureReason, describeThrown, normalizeRoomCode, roomCodeProblem,
 } from "../roomFailures.js";
 import { SiteFooter, SiteHeader, usePageMeta } from "./InfoPage.jsx";
+import { useCookieConsent } from "./CookieBar.jsx";
 import Icon, { CategoryIcon } from "./Icon.jsx";
 
 const PREVIEW_CATEGORIES = ["produce", "meat", "dairy"];
@@ -45,6 +46,7 @@ function StartPanel({
   t, lastRoom, setLastRoom, busy, error,
   code, setCode, spaceName, setSpaceName, newCode,
   onQuickRejoin, onJoin, onCreate,
+  askAnalytics, allowAnalytics, setAllowAnalytics,
 }) {
   return (
     <aside className="home-form" id="start" aria-labelledby="home-start-title">
@@ -118,6 +120,24 @@ function StartPanel({
           </div>
         </>
       )}
+
+      {askAnalytics && (
+        <label className="home-consent">
+          <input
+            type="checkbox"
+            checked={allowAnalytics}
+            onChange={e => setAllowAnalytics(e.target.checked)}
+          />
+          <span>{t("analyticsOptIn")}</span>
+        </label>
+      )}
+
+      <p className="home-terms">
+        {t("termsAgreeLead")}
+        <Link to="/terms">{t("termsLinkText")}</Link>
+        {t("termsAgreeAnd")}
+        <Link to="/privacy">{t("privacyLinkText")}</Link>.
+      </p>
 
       {error && <p className="error-msg">{error}</p>}
     </aside>
@@ -235,6 +255,17 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
   const [newCode] = useState(genCode);
   const [error,     setError]     = useState("");
   const [busy,      setBusy]      = useState(false);
+  const { regime, regionReady, consent, grantAnalytics } = useCookieConsent();
+  const [allowAnalytics, setAllowAnalytics] = useState(false);
+  // EU/EEA/UK (and unknown) visitors need an explicit opt-in; offer it here, unticked,
+  // while no cookie choice has been made yet. Elsewhere analytics already follows the
+  // privacy policy, so there is nothing to ask.
+  const askAnalytics = regionReady && (regime == null || regime === "consent") && consent == null;
+
+  /** Ticking the box counts as "accept", exactly like the cookie bar's Accept button. */
+  function applyAnalyticsChoice() {
+    if (askAnalytics && allowAnalytics) grantAnalytics();
+  }
 
   async function handleQuickRejoin() {
     setBusy(true);
@@ -250,6 +281,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
         trackEvent("join_room_failed", { reason: "gone", method: "rejoin" });
         return;
       }
+      applyAnalyticsChoice();
       trackEvent("join_room", { method: "rejoin" });
       onJoin({ roomId: lastRoom.roomId, roomName: lastRoom.roomName });
     } catch (err) {
@@ -281,6 +313,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
         return setError(t("roomNotFound"));
       }
 
+      applyAnalyticsChoice();
       trackEvent("join_room", { method: "code" });
       onJoin({ roomId, roomName: snap.data().name || roomId });
     } catch (err) {
@@ -330,6 +363,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
         return;
       }
 
+      applyAnalyticsChoice();
       trackEvent("create_room");
       onJoin({ roomId: data.roomId, roomName: data.name || spaceName.trim() });
     } catch (err) {
@@ -346,6 +380,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
     onQuickRejoin: handleQuickRejoin,
     onJoin: handleJoin,
     onCreate: handleCreate,
+    askAnalytics, allowAnalytics, setAllowAnalytics,
   };
 
   return (
