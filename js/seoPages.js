@@ -247,6 +247,21 @@ export const PAGE_SEO = {
       h1: "מדיניות פרטיות",
     },
   },
+  terms: {
+    path: "/terms",
+    en: {
+      title: "Terms of Use – GroceryPair",
+      description:
+        "The terms for using GroceryPair: shared shopping spaces without accounts, your content, acceptable use, and how analytics cookies work.",
+      h1: "Terms of Use",
+    },
+    he: {
+      title: "תנאי שימוש – GroceryPair",
+      description:
+        "תנאי השימוש ב-GroceryPair: חללי קניות משותפים בלי חשבונות, התוכן שלכם, שימוש הוגן, ואיך עובדות עוגיות אנליטיקה.",
+      h1: "תנאי שימוש",
+    },
+  },
 };
 
 export function faqJsonLd(items) {
@@ -268,6 +283,23 @@ export function aboutJsonLd() {
     "@type": "AboutPage",
     name: en.h1,
     url: `${SITE}${PAGE_SEO.about.path}`,
+    description: en.description,
+    inLanguage: ["en", "he"],
+    isPartOf: {
+      "@type": "WebApplication",
+      name: "GroceryPair",
+      url: `${SITE}/`,
+    },
+  };
+}
+
+export function termsJsonLd() {
+  const en = PAGE_SEO.terms.en;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: en.h1,
+    url: `${SITE}${PAGE_SEO.terms.path}`,
     description: en.description,
     inLanguage: ["en", "he"],
     isPartOf: {

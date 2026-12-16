@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   SITE, HOME_SEO, PAGE_SEO, FAQ_ITEMS, PILLAR_SLUG, SHARED_LIST_SLUG, faqJsonLd,
-  aboutJsonLd, privacyJsonLd, blogIndexHreflang, blogIndexPath, blogPostHreflang,
+  aboutJsonLd, privacyJsonLd, termsJsonLd, blogIndexHreflang, blogIndexPath, blogPostHreflang,
   blogPostPath, parseRichText, resolveBlogHref,
 } from "../js/seoPages.js";
 import {
@@ -154,6 +154,21 @@ function privacyBody() {
     </main>`;
 }
 
+function termsBody() {
+  const en = PAGE_SEO.terms.en;
+  const he = PAGE_SEO.terms.he;
+  return `
+    <main>
+      <h1>${esc(en.h1)}</h1>
+      <p>${esc(en.description)}</p>
+      <p><a href="/">GroceryPair</a> · <a href="/about">About</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a></p>
+      <section lang="he" dir="rtl">
+        <h2>${esc(he.h1)}</h2>
+        <p>${esc(he.description)}</p>
+      </section>
+    </main>`;
+}
+
 function richHtml(text, lang) {
   return parseRichText(text).map(part => {
     if (!part.href) return esc(part.text);
@@ -295,6 +310,14 @@ const pages = [
     description: PAGE_SEO.privacy.en.description,
     jsonLd: privacyJsonLd(),
     body: privacyBody(),
+  },
+  {
+    file: "terms/index.html",
+    path: PAGE_SEO.terms.path,
+    title: PAGE_SEO.terms.en.title,
+    description: PAGE_SEO.terms.en.description,
+    jsonLd: termsJsonLd(),
+    body: termsBody(),
   },
   {
     file: "blog/index.html",

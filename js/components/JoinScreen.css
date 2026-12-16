@@ -531,3 +531,35 @@
     gap: 0 28px;
   }
 }
+
+/* ── Terms line + optional analytics opt-in under the join/create forms ───── */
+.home-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.home-consent input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--green-d);
+}
+
+.home-terms {
+  margin: 12px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+.home-terms a {
+  color: var(--green-d);
+  font-weight: 700;
+}

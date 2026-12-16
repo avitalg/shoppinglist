@@ -190,6 +190,8 @@ export function SiteFooter() {
       <Link to="/faq">{t("faqNav")}</Link>
       <span aria-hidden="true">·</span>
       <Link to="/privacy">{t("privacyNav")}</Link>
+      <span aria-hidden="true">·</span>
+      <Link to="/terms">{t("termsNav")}</Link>
       {showPrivacyChoice && (
         <>
           <span aria-hidden="true">·</span>
