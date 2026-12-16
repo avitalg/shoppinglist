@@ -66,6 +66,41 @@ describe("JoinScreen create space", () => {
     expect(trackEvent).not.toHaveBeenCalledWith("create_room_failed", expect.anything());
   });
 
+  it("refuses a name with a link before calling the API", async () => {
+    await render();
+    await type(nameInput(), "Muse https://muse.ai/join");
+    await click(createButton());
+
+    expect(fetch).not.toHaveBeenCalled();
+    expect(onJoin).not.toHaveBeenCalled();
+    expect(errorText()).toContain("Names can’t contain links");
+    expect(trackEvent).toHaveBeenCalledWith("create_room_failed", expect.objectContaining({ reason: "name_link" }));
+  });
+
+  it("limits the name field to 40 characters", async () => {
+    await render();
+    expect(nameInput().maxLength).toBe(40);
+  });
+
+  it("shows a clear message when the server refuses the name", async () => {
+    fetch.mockResolvedValue(jsonResponse(400, { error: "Invalid room name", reason: "too_long" }));
+    await render();
+    await type(nameInput(), "A fine name");
+    await click(createButton());
+
+    expect(onJoin).not.toHaveBeenCalled();
+    expect(errorText()).toContain("Names can be up to 40 characters");
+  });
+
+  it("sends the cleaned name, not the raw input", async () => {
+    fetch.mockResolvedValue(jsonResponse(201, { roomId: "ABC123", name: "The Glazers" }));
+    await render();
+    await type(nameInput(), "  The\u200B   Glazers ");
+    await click(createButton());
+
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({ name: "The Glazers" });
+  });
+
   it("asks for a name and does not call the API when it is empty", async () => {
     await render();
     await click(createButton());

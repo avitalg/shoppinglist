@@ -50,6 +50,8 @@ export const TRANSLATIONS = {
     invalidCode:        "Enter a valid space code",
     roomNotFound:       "Space not found. Double-check the code.",
     enterSpaceName:     "Enter a shopping space name",
+    nameTooLong:        (max) => `Names can be up to ${max} characters`,
+    nameNoLinks:        "Names can’t contain links or web addresses",
     codeGenFailed:      "Could not generate a unique space code. Please try again.",
     createRoomFailed:   "Failed to create shopping space. Please try again.",
 
@@ -251,6 +253,8 @@ export const TRANSLATIONS = {
     invalidCode:        "הכניסו קוד חלל תקין",
     roomNotFound:       "החלל לא נמצא. בדקו שוב את הקוד.",
     enterSpaceName:     "הכניסו שם לחלל קניות",
+    nameTooLong:        (max) => `שם יכול להכיל עד ${max} תווים`,
+    nameNoLinks:        "שם לא יכול להכיל קישורים או כתובות אתרים",
     codeGenFailed:      "לא הצלחנו ליצור קוד חלל ייחודי. נסו שוב.",
     createRoomFailed:   "יצירת חלל הקניות נכשלה. נסו שוב.",
 

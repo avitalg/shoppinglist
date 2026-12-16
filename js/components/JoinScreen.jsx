@@ -7,6 +7,7 @@ import { useT, LanguageContext } from "../i18n.js";
 import { CATEGORIES, CATEGORY_BY_ID } from "../categories.js";
 import { HOME_SEO, PILLAR_SLUG, SHARED_LIST_SLUG, blogPostPath, pageHreflang } from "../seoPages.js";
 import { trackEvent } from "../analytics.js";
+import { MAX_SPACE_NAME, validateSpaceName } from "../nameLimits.js";
 import {
   codeShape, createFailureReason, describeThrown, normalizeRoomCode, roomCodeProblem,
 } from "../roomFailures.js";
@@ -104,6 +105,7 @@ function StartPanel({
               type="text"
               placeholder={t("spaceNamePlaceholder")}
               value={spaceName}
+              maxLength={MAX_SPACE_NAME}
               onChange={e => setSpaceName(e.target.value)}
               onKeyDown={e => e.key === "Enter" && onCreate()}
             />
@@ -217,6 +219,13 @@ const loadFirebase = () => import("../firebase.js");
 // Start the download as soon as someone touches the form, before they press Join.
 const warmFirebase = () => { loadFirebase().catch(() => {}); };
 
+/** Localized message for a refused space name. */
+function nameProblemMessage(t, reason) {
+  if (reason === "too_long") return t("nameTooLong", MAX_SPACE_NAME);
+  if (reason === "link") return t("nameNoLinks");
+  return t("enterSpaceName");
+}
+
 export default function JoinScreen({ onJoin, lang, onLangChange }) {
   const t = useT();
   const { pathname } = useLocation();
@@ -292,9 +301,13 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
   }
 
   async function handleCreate() {
-    if (!spaceName.trim()) {
-      trackEvent("create_room_failed", { reason: "empty_name", name_length: 0 });
-      return setError(t("enterSpaceName"));
+    const checked = validateSpaceName(spaceName);
+    if (!checked.ok) {
+      trackEvent("create_room_failed", {
+        reason: checked.reason === "empty" ? "empty_name" : `name_${checked.reason}`,
+        name_length: spaceName.trim().length,
+      });
+      return setError(nameProblemMessage(t, checked.reason));
     }
 
     setBusy(true);
@@ -304,7 +317,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
       const res = await fetch("/api/create-room", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: spaceName.trim() }),
+        body: JSON.stringify({ name: checked.name }),
       });
 
       let data = null;
@@ -320,7 +333,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
           status: res.status,
           name_length: spaceName.trim().length,
         });
-        setError(data?.error || t("createRoomFailed"));
+        setError(data?.reason ? nameProblemMessage(t, data.reason) : (data?.error || t("createRoomFailed")));
         return;
       }
 
@@ -331,7 +344,7 @@ export default function JoinScreen({ onJoin, lang, onLangChange }) {
       }
 
       trackEvent("create_room");
-      onJoin({ roomId: data.roomId, roomName: data.name || spaceName.trim() });
+      onJoin({ roomId: data.roomId, roomName: data.name || checked.name });
     } catch (err) {
       trackEvent("create_room_failed", { ...describeThrown(err) });
       setError(t("createRoomFailed"));
