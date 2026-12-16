@@ -82,7 +82,8 @@ describe("POST /api/create-room", () => {
     ["empty name", { name: "" }],
     ["blank name", { name: "   " }],
     ["non-string name", { name: 42 }],
-    ["name over 100 characters", { name: "x".repeat(101) }],
+    ["name over 40 characters", { name: "x".repeat(41) }],
+    ["only invisible characters", { name: "\u200B\u202E\u0000 \uFEFF" }],
   ])("returns 400 for %s", async (_label, body) => {
     const res = makeRes();
     await handler(post(body), res);
@@ -90,10 +91,94 @@ describe("POST /api/create-room", () => {
     expect(created).toHaveLength(0);
   });
 
-  it("accepts a name of exactly 100 characters", async () => {
+  it("accepts a name of exactly 40 characters", async () => {
     const res = makeRes();
-    await handler(post({ name: "x".repeat(100) }), res);
+    await handler(post({ name: "x".repeat(40) }), res);
     expect(res.statusCode).toBe(201);
+  });
+
+  it("counts characters, not UTF-16 units, so 40 emoji or Hebrew letters are fine", async () => {
+    for (const name of ["😀".repeat(40), "א".repeat(40)]) {
+      const res = makeRes();
+      await handler(post({ name }), res);
+      expect(res.statusCode).toBe(201);
+    }
+  });
+
+  it("explains why a name was refused", async () => {
+    const cases = [
+      [{ name: "   " }, "empty"],
+      [{ name: "x".repeat(41) }, "too_long"],
+      [{ name: "Join http://spam.example now" }, "link"],
+    ];
+    for (const [body, reason] of cases) {
+      const res = makeRes();
+      await handler(post(body), res);
+      expect(res.statusCode).toBe(400);
+      expect(res.body).toEqual({ error: "Invalid room name", reason });
+    }
+    expect(created).toHaveLength(0);
+  });
+
+  it("refuses the advertising name that was created in production", async () => {
+    const res = makeRes();
+    await handler(post({ name: "Muse Invite Code LFBHF1 https://muse.ai/join 双方各得10亿 tokens" }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.reason).toBe("too_long");
+    const res2 = makeRes();
+    await handler(post({ name: "Muse https://muse.ai/join" }), res2);
+    expect(res2.statusCode).toBe(400);
+    expect(res2.body.reason).toBe("link");
+    expect(created).toHaveLength(0);
+  });
+
+  it.each([
+    "wa.me/123",
+    "t.me/spamchannel",
+    "WWW.EXAMPLE.ORG",
+    "visit shop.com today",
+    "go to bit.ly",
+  ])("refuses names with links or web addresses: %s", async (name) => {
+    const res = makeRes();
+    await handler(post({ name }), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body.reason).toBe("link");
+  });
+
+  it.each([
+    "The Glazers",
+    "משפחת כהן",
+    "Mr.Smith's home",
+    "Dr. Cohen & Sons",
+    "Home 2.0",
+    "It's mine",
+  ])("still accepts ordinary names: %s", async (name) => {
+    const res = makeRes();
+    await handler(post({ name }), res);
+    expect(res.statusCode).toBe(201);
+  });
+
+  it("stores injection-style strings as plain text and never builds a query from the name", async () => {
+    const payloads = [
+      "'; DROP TABLE rooms; --",
+      "<script>alert(1)</script>",
+      '" onmouseover="alert(1)',
+      "{{7*7}} ${process.env.X}",
+      "../../etc/passwd",
+    ];
+    for (const name of payloads) {
+      const res = makeRes();
+      await handler(post({ name }), res);
+      expect(res.statusCode).toBe(201);
+      expect(res.body.name).toBe(name);
+    }
+  });
+
+  it("strips invisible and bidi-override characters and collapses spaces before saving", async () => {
+    const res = makeRes();
+    await handler(post({ name: "  The\u202E  \u200Bfamily\u0007   home " }), res);
+    expect(res.statusCode).toBe(201);
+    expect(res.body.name).toBe("The family home");
   });
 
   it("retries with a new code when the code already exists", async () => {

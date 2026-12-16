@@ -12,6 +12,9 @@ import {
   reconcilePendingChecks,
   savePendingChecks,
 } from "../pendingChecks.js";
+import {
+  MAX_ASSIGNEE, MAX_ITEM_TEXT, MAX_LIST_NAME, MAX_NOTE, clampText, validateListName,
+} from "../nameLimits.js";
 import { syncPendingChecks } from "../syncPendingChecks.js";
 import { useT, LanguageContext } from "../i18n.js";
 import { trackEvent, mapVoiceError } from "../analytics.js";
@@ -352,7 +355,7 @@ export default function ListDetail({ list, session, onBack }) {
    * @param {string} [overrideText] - Use instead of the text input (e.g. from suggestion click).
    */
   async function addItem(overrideText, method) {
-    const itemText = (overrideText || text).trim();
+    const itemText = clampText(overrideText || text, MAX_ITEM_TEXT);
     if (!itemText) return;
     const via = method || (overrideText ? "suggestion" : "typed");
 
@@ -376,8 +379,8 @@ export default function ListDetail({ list, session, onBack }) {
         const newItem = {
           id:         crypto.randomUUID(),
           text:       itemText,
-          note:       note.trim(),
-          assignedTo: assignTo.trim(),
+          note:       clampText(note, MAX_NOTE),
+          assignedTo: clampText(assignTo, MAX_ASSIGNEE),
           category:   resolvedCategory,
           checked:    false,
         };
@@ -578,12 +581,16 @@ export default function ListDetail({ list, session, onBack }) {
 
   /** Persist a renamed list title. */
   async function saveRename() {
-    const name = nameDraft.trim();
-    if (!name || name === liveList.name) {
+    const checked = validateListName(nameDraft);
+    if (!checked.ok || checked.name === liveList.name) {
+      if (!checked.ok && checked.reason !== "empty") {
+        setError(checked.reason === "too_long" ? t("nameTooLong", MAX_LIST_NAME) : t("nameNoLinks"));
+      }
       setNameDraft(liveList.name);
       setEditingName(false);
       return;
     }
+    const name = checked.name;
     try {
       await updateDoc(listRef, { name });
       trackEvent("rename_list");
@@ -615,6 +622,7 @@ export default function ListDetail({ list, session, onBack }) {
             ref={nameRef}
             className="header-title-input"
             value={nameDraft}
+            maxLength={MAX_LIST_NAME}
             onChange={e => setNameDraft(e.target.value)}
             onKeyDown={e => {
               if (e.key === "Enter")  saveRename();
@@ -690,6 +698,7 @@ export default function ListDetail({ list, session, onBack }) {
             onChange={e => { setText(e.target.value); setDupWarning(false); }}
             onKeyDown={e => e.key === "Enter" && addItem()}
             readOnly={voiceAvailable && voice.listening}
+            maxLength={MAX_ITEM_TEXT}
           />
           {voiceAvailable && (
             <button
@@ -754,6 +763,7 @@ export default function ListDetail({ list, session, onBack }) {
               type="text"
               placeholder={t("notePlaceholder")}
               value={note}
+              maxLength={MAX_NOTE}
               onChange={e => setNote(e.target.value)}
               style={{ flex: 1, minWidth: 0 }}
             />
@@ -761,6 +771,7 @@ export default function ListDetail({ list, session, onBack }) {
               type="text"
               placeholder={t("assignPlaceholder")}
               value={assignTo}
+              maxLength={MAX_ASSIGNEE}
               onChange={e => setAssignTo(e.target.value)}
               style={{ flex: 1, minWidth: 0 }}
             />

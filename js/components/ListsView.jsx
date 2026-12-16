@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./ListsView.css";
 import ConfirmDialog from "./ConfirmDialog.jsx";
 import { SiteFooter } from "./InfoPage.jsx";
+import { MAX_LIST_NAME, validateListName } from "../nameLimits.js";
 import { db, collection, doc, onSnapshot, addDoc, deleteDoc, serverTimestamp, query, orderBy } from "../firebase.js";
 import { formatDate, shareViaWhatsApp } from "../utils.js";
 import { loadPendingChecks, reconcilePendingChecks } from "../pendingChecks.js";
@@ -51,8 +52,14 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
   }, [session.roomId]);
 
   async function createList() {
-    const name = newName.trim();
-    if (!name) return;
+    const checked = validateListName(newName);
+    if (!checked.ok) {
+      if (checked.reason !== "empty") {
+        setError(checked.reason === "too_long" ? t("nameTooLong", MAX_LIST_NAME) : t("nameNoLinks"));
+      }
+      return;
+    }
+    const name = checked.name;
 
     setBusy(true);
     setError("");
@@ -131,6 +138,7 @@ export default function ListsView({ session, onOpen, onHistory, onLeave, onLists
             type="text"
             placeholder={t("newListPlaceholder")}
             value={newName}
+            maxLength={MAX_LIST_NAME}
             onChange={e => setNewName(e.target.value)}
             onKeyDown={e => e.key === "Enter" && createList()}
           />

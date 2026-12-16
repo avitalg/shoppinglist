@@ -1,8 +1,8 @@
 import { checkBotId } from "botid/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { generateRoomCode, getFirestore } from "./_firebaseAdmin.js";
+import { validateSpaceName } from "../js/nameLimits.js";
 
-const MAX_NAME_LEN = 100;
 const MAX_CODE_ATTEMPTS = 8;
 
 /**
@@ -25,11 +25,12 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: "Access denied" });
     }
 
-    const name =
-      typeof req.body?.name === "string" ? req.body.name.trim() : "";
-    if (!name || name.length > MAX_NAME_LEN) {
-      return res.status(400).json({ error: "Invalid room name" });
+    // Cleaned, length-limited and link-free; `reason` lets the client show a clear message.
+    const checked = validateSpaceName(req.body?.name);
+    if (!checked.ok) {
+      return res.status(400).json({ error: "Invalid room name", reason: checked.reason });
     }
+    const name = checked.name;
 
     const db = getFirestore();
     let roomId = null;
